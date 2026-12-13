@@ -949,13 +949,13 @@
     <section id="sec-rekap" class="card">
       <div class="section-header">
         <div>
-          <h2 class="section-title">Rekap Bulanan Per Poin</h2>
+          <h2 class="section-title">Rekap Bulanan</h2>
           <p class="section-sub">Periode aktif: <strong id="labelBulanRekap">-</strong></p>
         </div>
         <div>
           <button id="btnPrintPdf" class="btn-pdf btn-sm" type="button">
             <svg style="width:15px; height:15px; fill:currentColor;" viewBox="0 0 24 24"><path d="M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-3 11H8v-5h8v5zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm-1-9H6v4h12V3z"/></svg>
-            Cetak Laporan PDF
+            Download PDF
           </button>
         </div>
       </div>
@@ -966,7 +966,7 @@
           <select id="filterBulan"></select>
         </div>
         <div class="field">
-          <label for="filterKategori">Poin / Kategori</label>
+          <label for="filterKategori">Kategori</label>
           <select id="filterKategori">
             <option value="SEMUA">Semua Poin</option>
             <option value="Warung dan PS">Warung dan PS</option>
@@ -1012,7 +1012,7 @@
       <div class="section-header">
         <div>
           <h2 id="formTitle" class="section-title">Tambah Transaksi Baru</h2>
-          <p class="section-sub">Data otomatis tersimpan ke Google Spreadsheet</p>
+          <p class="section-sub">Data otomatis tersimpan ke Database CV. LANANG 2 BAHAGIA</p>
         </div>
         <button id="btnCancelEdit" class="btn-outline btn-sm" type="button" style="display:none;">Batal Edit</button>
       </div>
@@ -1029,7 +1029,7 @@
             <input type="month" id="txBulan" required />
           </div>
           <div class="field">
-            <label for="txKategori">Poin / Kategori</label>
+            <label for="txKategori">Kategori</label>
             <select id="txKategori" required>
               <option value="Warung dan PS">Warung dan PS</option>
               <option value="GAS 13kg">GAS 13kg</option>
@@ -1115,7 +1115,7 @@
 
       <div class="pdf-doc-banner">
         <div>
-          <h2>LAPORAN KEUANGAN &amp;BULANAN</h2>
+          <h2>LAPORAN KEUANGAN BULANAN</h2>
           <p>Periode Laporan: <span id="pdfBulanPeriode">-</span></p>
         </div>
         <div class="pdf-doc-meta">
@@ -1139,7 +1139,7 @@
         </div>
       </div>
 
-      <div class="pdf-section-title">I. Rekapitulasi Per Poin Usaha &amp; Sosial</div>
+      <div class="pdf-section-title">I. Rekapitulasi Bulanan</div>
       <table class="pdf-table">
         <thead>
           <tr>
@@ -1153,13 +1153,13 @@
         <tbody id="pdfPointTableBody"></tbody>
       </table>
 
-      <div class="pdf-section-title">II. Rincian Mutasi Transaksi Periode</div>
+      <div class="pdf-section-title">II. Rincian</div>
       <table class="pdf-table">
         <thead>
           <tr>
             <th class="center" style="width: 5%">No</th>
             <th style="width: 14%">Tanggal</th>
-            <th style="width: 21%">Poin / Kategori</th>
+            <th style="width: 21%">Kategori</th>
             <th class="center" style="width: 13%">Jenis</th>
             <th style="width: 29%">Keterangan</th>
             <th class="right" style="width: 18%">Nominal</th>
@@ -1173,18 +1173,18 @@
           <div>Mengetahui / Menyetujui,</div>
           <div class="pdf-sign-role">Pimpinan CV. LANANG 2 BAHAGIA</div>
           <div class="pdf-sign-space"></div>
-          <div class="pdf-sign-name">Pimpinan</div>
+          <div class="pdf-sign-name">Hanip Anpal, S.Pd</div>
         </div>
         <div class="pdf-sign-col">
           <div>Jagapura Lor, <span id="pdfSignDate">-</span></div>
           <div class="pdf-sign-role">Bendahara / Admin Keuangan</div>
           <div class="pdf-sign-space"></div>
-          <div class="pdf-sign-name">Admin Keuangan</div>
+          <div class="pdf-sign-name">Nur Azizah, S.Sos</div>
         </div>
       </div>
 
       <div class="pdf-doc-footnote">
-        <span>CV. LANANG 2 BAHAGIA — Jagapura Lor, Kec. Gegesik, Kab. Cirebon, Jawa Barat 45164</span>
+        <span>CV. LANANG 2 BAHAGIA — Jl. Raya Jagapura Lor Blok Nyibanda</span>
         <span>Dicetak otomatis dari Sistem Rekap Keuangan</span>
       </div>
     </div>
