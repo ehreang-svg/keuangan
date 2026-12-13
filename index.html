@@ -52,7 +52,6 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Topbar */
     .topbar {
       position: sticky;
       top: 0;
@@ -122,7 +121,7 @@
       background: var(--primary-soft);
       color: var(--primary-dark);
       border: 1px solid #bfdbfe;
-      max-width: 220px;
+      max-width: 240px;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
@@ -136,7 +135,6 @@
       flex-shrink: 0;
     }
 
-    /* Main Container */
     .container {
       max-width: 1240px;
       margin: 0 auto;
@@ -156,9 +154,6 @@
       font-size: 1rem;
       font-weight: 700;
       letter-spacing: -0.01em;
-      display: flex;
-      align-items: center;
-      gap: 8px;
     }
 
     .section-sub {
@@ -175,7 +170,6 @@
       margin-bottom: 20px;
     }
 
-    /* Filter Bar */
     .filter-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -212,7 +206,6 @@
       box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
     }
 
-    /* Summary KPI Cards */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -258,7 +251,6 @@
     .text-in { color: var(--income); }
     .text-out { color: var(--expense); }
 
-    /* Point Cards Grid */
     .point-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -326,7 +318,6 @@
       word-break: break-word;
     }
 
-    /* Form Grid */
     .form-grid {
       display: grid;
       grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -341,7 +332,6 @@
       margin-top: 14px;
     }
 
-    /* Buttons */
     button {
       font-family: inherit;
       font-weight: 700;
@@ -382,15 +372,6 @@
       background: var(--surface-subtle);
     }
 
-    .btn-print {
-      background: #0f172a;
-      color: #fff;
-    }
-
-    .btn-print:hover:not(:disabled) {
-      background: #1e293b;
-    }
-
     .btn-sm {
       padding: 6px 10px;
       font-size: 0.76rem;
@@ -407,7 +388,6 @@
       color: var(--expense);
     }
 
-    /* Table & Mobile Cards */
     .table-wrap {
       overflow-x: auto;
       border: 1px solid var(--border);
@@ -524,7 +504,6 @@
       border-top: 1px dashed var(--border);
     }
 
-    /* Bottom Mobile Bar */
     .mobile-bottom-nav {
       display: none;
       position: fixed;
@@ -556,7 +535,6 @@
       color: #fff;
     }
 
-    /* Toast */
     .toast {
       position: fixed;
       bottom: 24px;
@@ -579,150 +557,6 @@
     .toast.show {
       opacity: 1;
       transform: translateY(0);
-    }
-
-    /* Formal Print Sheet (Hidden on screen, shown on print/PDF) */
-    .print-sheet {
-      display: none;
-    }
-
-    @media print {
-      @page {
-        size: A4 portrait;
-        margin: 14mm 14mm 16mm 14mm;
-      }
-
-      body {
-        background: #ffffff !important;
-        color: #000000 !important;
-        padding: 0 !important;
-        font-family: "Times New Roman", Georgia, serif;
-        font-size: 11pt;
-        line-height: 1.4;
-      }
-
-      .topbar,
-      .container,
-      .mobile-bottom-nav,
-      .toast,
-      .no-print {
-        display: none !important;
-      }
-
-      .print-sheet {
-        display: block !important;
-        width: 100%;
-      }
-
-      .print-kop {
-        text-align: center;
-        border-bottom: 2.5px solid #0f172a;
-        padding-bottom: 10px;
-        margin-bottom: 14px;
-      }
-
-      .print-kop h1 {
-        font-size: 15pt;
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-        margin-bottom: 3px;
-      }
-
-      .print-kop .print-sub {
-        font-size: 10pt;
-        color: #334155;
-      }
-
-      .print-meta {
-        width: 100%;
-        border-collapse: collapse;
-        margin-bottom: 14px;
-        font-size: 10pt;
-      }
-
-      .print-meta td {
-        padding: 3px 6px;
-        border: none;
-      }
-
-      .print-meta td.label-col {
-        width: 140px;
-        font-weight: bold;
-      }
-
-      .print-section-title {
-        font-size: 11.5pt;
-        font-weight: bold;
-        margin: 14px 0 6px;
-        padding-bottom: 3px;
-        border-bottom: 1px solid #475569;
-      }
-
-      table.print-table {
-        width: 100%;
-        border-collapse: collapse;
-        font-size: 9.5pt;
-        margin-bottom: 14px;
-      }
-
-      table.print-table th,
-      table.print-table td {
-        border: 1px solid #334155;
-        padding: 6px 8px;
-        text-align: left;
-      }
-
-      table.print-table th {
-        background: #f1f5f9 !important;
-        color: #0f172a !important;
-        font-weight: bold;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-      }
-
-      table.print-table th.right,
-      table.print-table td.right {
-        text-align: right;
-      }
-
-      table.print-table tr.total-row td {
-        font-weight: bold;
-        background: #f8fafc !important;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-      }
-
-      table.print-table tr,
-      .print-sign-grid {
-        break-inside: avoid;
-        page-break-inside: avoid;
-      }
-
-      .print-sign-grid {
-        margin-top: 24px;
-        display: table;
-        width: 100%;
-        font-size: 10pt;
-      }
-
-      .print-sign-col {
-        display: table-cell;
-        width: 50%;
-        text-align: center;
-        vertical-align: top;
-      }
-
-      .print-sign-space {
-        height: 58px;
-      }
-
-      .print-sign-line {
-        display: inline-block;
-        min-width: 170px;
-        border-top: 1px solid #0f172a;
-        padding-top: 3px;
-        font-weight: bold;
-      }
     }
 
     @media (max-width: 960px) {
@@ -779,7 +613,7 @@
   </style>
 </head>
 <body>
-  <header class="topbar no-print">
+  <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
         <div class="brand-icon">Rp</div>
@@ -793,24 +627,21 @@
           <span class="status-dot"></span>
           <span id="syncText">Menyiapkan...</span>
         </span>
-        <button id="btnPrintPdf" class="btn-print btn-sm" type="button">Cetak / Simpan PDF</button>
         <button id="btnRefresh" class="btn-outline btn-sm" type="button">Muat Ulang</button>
       </div>
     </div>
   </header>
 
   <main class="container">
-    <!-- Filter & Rekap Bulanan -->
     <section id="sec-rekap" class="card">
       <div class="section-header">
         <div>
           <h2 class="section-title">Rekap Bulanan Per Poin</h2>
           <p class="section-sub">Periode aktif: <strong id="labelBulanRekap">-</strong></p>
         </div>
-        <button id="btnPrintSection" class="btn-print btn-sm no-print" type="button">Cetak Laporan Formal (PDF)</button>
       </div>
 
-      <div class="filter-grid no-print">
+      <div class="filter-grid">
         <div class="field">
           <label for="filterBulan">Bulan Rekap</label>
           <select id="filterBulan"></select>
@@ -857,8 +688,7 @@
       <div id="rekapPerPoin" class="point-grid tabular"></div>
     </section>
 
-    <!-- Form Input / Edit -->
-    <section id="sec-form" class="card no-print">
+    <section id="sec-form" class="card">
       <div class="section-header">
         <div>
           <h2 id="formTitle" class="section-title">Tambah Transaksi Baru</h2>
@@ -875,7 +705,7 @@
             <input type="date" id="txTanggal" required />
           </div>
           <div class="field">
-            <label for="txBulan">Bulan (YYYY-MM)</label>
+            <label for="txBulan">Bulan</label>
             <input type="month" id="txBulan" required />
           </div>
           <div class="field">
@@ -909,7 +739,6 @@
       </form>
     </section>
 
-    <!-- Daftar Transaksi -->
     <section id="sec-riwayat" class="card">
       <div class="section-header">
         <div>
@@ -939,83 +768,17 @@
     </section>
   </main>
 
-  <!-- Lembar Laporan Formal Khusus Cetak / PDF -->
-  <div id="printSheet" class="print-sheet tabular">
-    <div class="print-kop">
-      <h2>LAPORAN KEUANGAN</h2>
-      <h1>CV. LANANG 2 BAHAGIA</h1>
-      <div class="print-sub">Jl. Raya Jagapura Lor Blok Nyibanda Desa Jagapura Lor Kec.Gegesik Kab. Cirebon</div>
-    </div>
-
-    <table class="print-meta">
-      <tr>
-        <td class="label-col">Periode Laporan</td>
-        <td>: <span id="printPeriode">-</span></td>
-        <td class="label-col">Tanggal Cetak</td>
-        <td>: <span id="printTanggalCetak">-</span></td>
-      </tr>
-      <tr>
-        <td class="label-col">Filter Poin</td>
-        <td>: <span id="printFilterPoin">Semua Poin</span></td>
-        <td class="label-col">Filter Jenis</td>
-        <td>: <span id="printFilterJenis">Semua Jenis</span></td>
-      </tr>
-    </table>
-
-    <div class="print-section-title">A. Rekapitulasi Bulanan Per Poin</div>
-    <table class="print-table">
-      <thead>
-        <tr>
-          <th style="width:36px;">No</th>
-          <th>Poin / Unit Usaha</th>
-          <th class="right">Pemasukan</th>
-          <th class="right">Pengeluaran</th>
-          <th class="right">Saldo Bersih</th>
-        </tr>
-      </thead>
-      <tbody id="printRekapBody"></tbody>
-    </table>
-
-    <div class="print-section-title">B. Rincian Transaksi</div>
-    <table class="print-table">
-      <thead>
-        <tr>
-          <th style="width:34px;">No</th>
-          <th style="width:92px;">Tanggal</th>
-          <th>Poin / Kategori</th>
-          <th style="width:95px;">Jenis</th>
-          <th>Keterangan</th>
-          <th class="right" style="width:120px;">Nominal</th>
-        </tr>
-      </thead>
-      <tbody id="printDetailBody"></tbody>
-    </table>
-
-    <div class="print-sign-grid">
-      <div class="print-sign-col">
-        <div>Mengetahui / Menyetujui,</div>
-        <div class="print-sign-space"></div>
-        <div class="print-sign-line">Penanggung Jawab</div>
-      </div>
-      <div class="print-sign-col">
-        <div>Dibuat Oleh,</div>
-        <div class="print-sign-space"></div>
-        <div class="print-sign-line">Bendahara / Pengelola</div>
-      </div>
-    </div>
-  </div>
-
-  <nav class="mobile-bottom-nav no-print" aria-label="Navigasi Cepat">
+  <nav class="mobile-bottom-nav" aria-label="Navigasi Cepat">
     <a href="#sec-rekap">Rekap</a>
     <a href="#sec-riwayat">Riwayat</a>
     <a href="#sec-form" class="cta">+ Transaksi</a>
   </nav>
 
-  <div id="toast" class="toast no-print" role="status" aria-live="polite"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script>
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxyMtc0_oAtuW2dUENeXoZo1AWl1QGELvsthnwEhFaPVGmQIWrnH4s5bU6Vf2OqpSEh/exec";
-    const CACHE_KEY = "keuangan_poin_cache_v2";
+    const CACHE_KEY = "keuangan_poin_cache_v3";
     const CATEGORIES = [
       "Warung dan PS",
       "GAS 13kg",
@@ -1023,14 +786,42 @@
       "Pertanian"
     ];
 
+    const BULAN_NAMA = {
+      "01": "Januari",
+      "02": "Februari",
+      "03": "Maret",
+      "04": "April",
+      "05": "Mei",
+      "06": "Juni",
+      "07": "Juli",
+      "08": "Agustus",
+      "09": "September",
+      "10": "Oktober",
+      "11": "November",
+      "12": "Desember"
+    };
+
+    const BULAN_SINGKAT = {
+      "01": "Jan",
+      "02": "Feb",
+      "03": "Mar",
+      "04": "Apr",
+      "05": "Mei",
+      "06": "Jun",
+      "07": "Jul",
+      "08": "Agu",
+      "09": "Sep",
+      "10": "Okt",
+      "11": "Nov",
+      "12": "Des"
+    };
+
     let transactions = [];
     let isSubmitting = false;
 
     const els = {
       syncText: document.getElementById("syncText"),
       btnRefresh: document.getElementById("btnRefresh"),
-      btnPrintPdf: document.getElementById("btnPrintPdf"),
-      btnPrintSection: document.getElementById("btnPrintSection"),
       filterBulan: document.getElementById("filterBulan"),
       filterKategori: document.getElementById("filterKategori"),
       filterJenis: document.getElementById("filterJenis"),
@@ -1054,13 +845,7 @@
       countTx: document.getElementById("countTx"),
       txTableBody: document.getElementById("txTableBody"),
       txMobileList: document.getElementById("txMobileList"),
-      toast: document.getElementById("toast"),
-      printPeriode: document.getElementById("printPeriode"),
-      printTanggalCetak: document.getElementById("printTanggalCetak"),
-      printFilterPoin: document.getElementById("printFilterPoin"),
-      printFilterJenis: document.getElementById("printFilterJenis"),
-      printRekapBody: document.getElementById("printRekapBody"),
-      printDetailBody: document.getElementById("printDetailBody")
+      toast: document.getElementById("toast")
     };
 
     function formatRupiah(num) {
@@ -1071,11 +856,73 @@
       }).format(Number(num) || 0);
     }
 
-    function formatBulanLabel(ym) {
-      if (!ym || !/^\d{4}-\d{2}$/.test(ym)) return ym || "-";
-      const [y, m] = ym.split("-");
-      const d = new Date(Number(y), Number(m) - 1, 1);
-      return new Intl.DateTimeFormat("id-ID", { month: "long", year: "numeric" }).format(d);
+    function parseIsoTanggal(val) {
+      const str = String(val || "").trim();
+      if (/^\d{4}-\d{2}-\d{2}/.test(str)) {
+        return str.slice(0, 10);
+      }
+      const d = new Date(str);
+      if (!isNaN(d.getTime())) {
+        const yyyy = d.getFullYear();
+        const mm = String(d.getMonth() + 1).padStart(2, "0");
+        const dd = String(d.getDate()).padStart(2, "0");
+        return `${yyyy}-${mm}-${dd}`;
+      }
+      return str;
+    }
+
+    function parseIsoBulan(val, fallbackTgl) {
+      const str = String(val || "").trim();
+      if (/^\d{4}-\d{2}$/.test(str)) {
+        return str;
+      }
+      if (/^\d{4}-\d{2}-\d{2}/.test(str)) {
+        return str.slice(0, 7);
+      }
+      const d = new Date(str);
+      if (!isNaN(d.getTime())) {
+        const yyyy = d.getFullYear();
+        const mm = String(d.getMonth() + 1).padStart(2, "0");
+        return `${yyyy}-${mm}`;
+      }
+      if (/^\d{4}-\d{2}/.test(fallbackTgl)) {
+        return fallbackTgl.slice(0, 7);
+      }
+      return str;
+    }
+
+    function formatTanggalTampil(val) {
+      const iso = parseIsoTanggal(val);
+      const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+      if (!match) return String(val || "-");
+      const [, y, m, d] = match;
+      const bln = BULAN_SINGKAT[m] || m;
+      return `${d} ${bln} ${y}`;
+    }
+
+    function formatBulanTampil(val) {
+      const iso = parseIsoBulan(val, "");
+      const match = /^(\d{4})-(\d{2})$/.exec(iso);
+      if (!match) return String(val || "-");
+      const [, y, m] = match;
+      const bln = BULAN_NAMA[m] || m;
+      return `${bln} ${y}`;
+    }
+
+    function normalizeTxList(list) {
+      return (Array.isArray(list) ? list : []).map((t) => {
+        const tgl = parseIsoTanggal(t.tanggal);
+        const bulan = parseIsoBulan(t.bulan, tgl);
+        return {
+          id: String(t.id || "").trim(),
+          tanggal: tgl,
+          bulan: bulan,
+          kategori: String(t.kategori || "").trim(),
+          jenis: String(t.jenis || "").trim(),
+          keterangan: String(t.keterangan || "").trim(),
+          nominal: Number(t.nominal) || 0
+        };
+      });
     }
 
     function escapeHtml(str) {
@@ -1103,16 +950,17 @@
     }
 
     function populateMonthFilter() {
-      const currentMonth = new Date().toISOString().slice(0, 7);
+      const now = new Date();
+      const currentMonth = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
       const monthsSet = new Set([currentMonth]);
       transactions.forEach((t) => {
-        if (t.bulan) monthsSet.add(t.bulan);
+        if (/^\d{4}-\d{2}$/.test(t.bulan)) monthsSet.add(t.bulan);
       });
       const sorted = Array.from(monthsSet).sort().reverse();
       const prevSelected = els.filterBulan.value || currentMonth;
 
       els.filterBulan.innerHTML = sorted
-        .map((m) => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`)
+        .map((m) => `<option value="${escapeHtml(m)}">${escapeHtml(formatBulanTampil(m))}</option>`)
         .join("");
 
       els.filterBulan.value = sorted.includes(prevSelected) ? prevSelected : currentMonth;
@@ -1125,7 +973,7 @@
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const json = await res.json();
         if (json.status === "success" && Array.isArray(json.data)) {
-          transactions = json.data;
+          transactions = normalizeTxList(json.data);
           localStorage.setItem(CACHE_KEY, JSON.stringify(transactions));
           els.syncText.textContent = "Tersinkronisasi";
           populateMonthFilter();
@@ -1137,7 +985,7 @@
       } catch (err) {
         const cached = localStorage.getItem(CACHE_KEY);
         if (cached) {
-          transactions = JSON.parse(cached);
+          transactions = normalizeTxList(JSON.parse(cached));
           populateMonthFilter();
           renderAll();
         }
@@ -1186,30 +1034,9 @@
       }
     }
 
-    function getFilteredTransactions() {
-      const bulan = els.filterBulan.value;
-      const kat = els.filterKategori.value;
-      const jenis = els.filterJenis.value;
-      const keyword = els.searchKet.value.trim().toLowerCase();
-
-      return transactions
-        .filter((t) => (!bulan || t.bulan === bulan))
-        .filter((t) => kat === "SEMUA" || t.kategori === kat)
-        .filter((t) => jenis === "SEMUA" || t.jenis === jenis)
-        .filter((t) => {
-          if (!keyword) return true;
-          return (
-            String(t.keterangan || "").toLowerCase().includes(keyword) ||
-            String(t.id || "").toLowerCase().includes(keyword) ||
-            String(t.kategori || "").toLowerCase().includes(keyword)
-          );
-        })
-        .sort((a, b) => String(b.tanggal).localeCompare(String(a.tanggal)));
-    }
-
     function renderRekapBulanan() {
       const bulan = els.filterBulan.value;
-      els.labelBulanRekap.textContent = bulan ? `${formatBulanLabel(bulan)} (${bulan})` : "-";
+      els.labelBulanRekap.textContent = formatBulanTampil(bulan);
 
       const monthTx = transactions.filter((t) => t.bulan === bulan);
 
@@ -1263,7 +1090,25 @@
     }
 
     function renderTransactions() {
-      const filtered = getFilteredTransactions();
+      const bulan = els.filterBulan.value;
+      const kat = els.filterKategori.value;
+      const jenis = els.filterJenis.value;
+      const keyword = els.searchKet.value.trim().toLowerCase();
+
+      const filtered = transactions
+        .filter((t) => (!bulan || t.bulan === bulan))
+        .filter((t) => kat === "SEMUA" || t.kategori === kat)
+        .filter((t) => jenis === "SEMUA" || t.jenis === jenis)
+        .filter((t) => {
+          if (!keyword) return true;
+          return (
+            String(t.keterangan || "").toLowerCase().includes(keyword) ||
+            String(t.id || "").toLowerCase().includes(keyword) ||
+            String(t.kategori || "").toLowerCase().includes(keyword)
+          );
+        })
+        .sort((a, b) => String(b.tanggal).localeCompare(String(a.tanggal)));
+
       els.countTx.textContent = filtered.length;
 
       if (filtered.length === 0) {
@@ -1288,8 +1133,8 @@
           const safeId = escapeHtml(t.id);
           return `
             <tr>
-              <td>${escapeHtml(t.tanggal)}</td>
-              <td>${escapeHtml(t.bulan)}</td>
+              <td>${escapeHtml(formatTanggalTampil(t.tanggal))}</td>
+              <td>${escapeHtml(formatBulanTampil(t.bulan))}</td>
               <td>${escapeHtml(t.kategori)}</td>
               <td><span class="badge ${isIncome ? "badge-in" : "badge-out"}">${escapeHtml(t.jenis)}</span></td>
               <td>${escapeHtml(t.keterangan)}</td>
@@ -1318,7 +1163,7 @@
               <div class="tx-m-meta">
                 <span class="badge ${isIncome ? "badge-in" : "badge-out"}">${escapeHtml(t.jenis)}</span>
                 <span><strong>${escapeHtml(t.kategori)}</strong></span>
-                <span>· ${escapeHtml(t.tanggal)}</span>
+                <span>· ${escapeHtml(formatTanggalTampil(t.tanggal))}</span>
               </div>
               <div class="tx-m-foot">
                 <button class="btn-edit btn-sm" type="button" onclick="startEdit('${safeId}')">Edit</button>
@@ -1328,102 +1173,6 @@
           `;
         })
         .join("");
-    }
-
-    function buildFormalPrintSheet() {
-      const bulan = els.filterBulan.value;
-      const katFilter = els.filterKategori.value;
-      const jenisFilter = els.filterJenis.value;
-
-      els.printPeriode.textContent = bulan ? `${formatBulanLabel(bulan)} (${bulan})` : "Semua Periode";
-      els.printTanggalCetak.textContent = new Intl.DateTimeFormat("id-ID", {
-        day: "2-digit",
-        month: "long",
-        year: "numeric"
-      }).format(new Date());
-      els.printFilterPoin.textContent = katFilter === "SEMUA" ? "Semua Poin" : katFilter;
-      els.printFilterJenis.textContent = jenisFilter === "SEMUA" ? "Semua Jenis" : jenisFilter;
-
-      const monthTx = transactions.filter((t) => (!bulan || t.bulan === bulan));
-      let grandIn = 0;
-      let grandOut = 0;
-
-      const rekapRows = CATEGORIES.map((kat, idx) => {
-        const items = monthTx.filter((t) => t.kategori === kat);
-        const masuk = items
-          .filter((t) => t.jenis === "Pemasukan")
-          .reduce((acc, cur) => acc + (Number(cur.nominal) || 0), 0);
-        const keluar = items
-          .filter((t) => t.jenis === "Pengeluaran")
-          .reduce((acc, cur) => acc + (Number(cur.nominal) || 0), 0);
-        const saldo = masuk - keluar;
-
-        grandIn += masuk;
-        grandOut += keluar;
-
-        return `
-          <tr>
-            <td>${idx + 1}</td>
-            <td>${escapeHtml(kat)}</td>
-            <td class="right">${formatRupiah(masuk)}</td>
-            <td class="right">${formatRupiah(keluar)}</td>
-            <td class="right">${formatRupiah(saldo)}</td>
-          </tr>
-        `;
-      }).join("");
-
-      const grandSaldo = grandIn - grandOut;
-      els.printRekapBody.innerHTML = `${rekapRows}
-        <tr class="total-row">
-          <td colspan="2">Jumlah Total</td>
-          <td class="right">${formatRupiah(grandIn)}</td>
-          <td class="right">${formatRupiah(grandOut)}</td>
-          <td class="right">${formatRupiah(grandSaldo)}</td>
-        </tr>
-      `;
-
-      const detailList = getFilteredTransactions().slice().sort((a, b) => String(a.tanggal).localeCompare(String(b.tanggal)));
-      if (detailList.length === 0) {
-        els.printDetailBody.innerHTML = `
-          <tr>
-            <td colspan="6" style="text-align:center;">Tidak ada data transaksi untuk periode/filter ini.</td>
-          </tr>
-        `;
-      } else {
-        let sumDetailIn = 0;
-        let sumDetailOut = 0;
-        const detailRows = detailList.map((t, i) => {
-          const nom = Number(t.nominal) || 0;
-          if (t.jenis === "Pemasukan") sumDetailIn += nom;
-          if (t.jenis === "Pengeluaran") sumDetailOut += nom;
-          return `
-            <tr>
-              <td>${i + 1}</td>
-              <td>${escapeHtml(t.tanggal)}</td>
-              <td>${escapeHtml(t.kategori)}</td>
-              <td>${escapeHtml(t.jenis)}</td>
-              <td>${escapeHtml(t.keterangan)}</td>
-              <td class="right">${formatRupiah(nom)}</td>
-            </tr>
-          `;
-        }).join("");
-
-        els.printDetailBody.innerHTML = `${detailRows}
-          <tr class="total-row">
-            <td colspan="5">Total Pemasukan Rincian</td>
-            <td class="right">${formatRupiah(sumDetailIn)}</td>
-          </tr>
-          <tr class="total-row">
-            <td colspan="5">Total Pengeluaran Rincian</td>
-            <td class="right">${formatRupiah(sumDetailOut)}</td>
-          </tr>
-        `;
-      }
-    }
-
-    function openFormalPrint() {
-      buildFormalPrintSheet();
-      window.print();
     }
 
     function renderAll() {
@@ -1436,8 +1185,8 @@
       if (!item) return;
 
       els.txId.value = item.id;
-      els.txTanggal.value = item.tanggal;
-      els.txBulan.value = item.bulan;
+      els.txTanggal.value = parseIsoTanggal(item.tanggal);
+      els.txBulan.value = parseIsoBulan(item.bulan, item.tanggal);
       els.txKategori.value = item.kategori;
       els.txJenis.value = item.jenis;
       els.txNominal.value = item.nominal;
@@ -1476,10 +1225,12 @@
     els.txForm.addEventListener("submit", (e) => {
       e.preventDefault();
       const id = els.txId.value || `TX-${Date.now()}`;
+      const tgl = parseIsoTanggal(els.txTanggal.value);
+      const bulan = parseIsoBulan(els.txBulan.value, tgl);
       const tx = {
         id,
-        tanggal: els.txTanggal.value,
-        bulan: els.txBulan.value || els.txTanggal.value.slice(0, 7),
+        tanggal: tgl,
+        bulan: bulan,
         kategori: els.txKategori.value,
         jenis: els.txJenis.value,
         keterangan: els.txKeterangan.value.trim(),
@@ -1490,8 +1241,6 @@
 
     els.btnCancelEdit.addEventListener("click", resetForm);
     els.btnRefresh.addEventListener("click", () => loadTransactions(true));
-    els.btnPrintPdf.addEventListener("click", openFormalPrint);
-    els.btnPrintSection.addEventListener("click", openFormalPrint);
     els.filterBulan.addEventListener("change", renderAll);
     els.filterKategori.addEventListener("change", renderTransactions);
     els.filterJenis.addEventListener("change", renderTransactions);
