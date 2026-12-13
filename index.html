@@ -810,10 +810,10 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <img class="brand-logo-img" src="4777cc66.jpg" alt="Logo CV. LANANG 2 BAHAGIA" />
+        <img class="brand-logo-img" src="https://i.ibb.co.com/PvH5K6jn/LOGO-POLOS-1.png" alt="Logo CV. LANANG 2 BAHAGIA" crossorigin="anonymous" />
         <div>
           <h1>CV. LANANG 2 BAHAGIA</h1>
-          <p>Warung &amp; PS · GAS 13kg · Perlengkapan mayit · Pertanian</p>
+          <p>Jl. Raya Jagapura Lor Blok Nyibanda Desa Jagapura Lor Kec. Gegesik Kab. Cirebon</p>
         </div>
       </div>
       <div class="header-controls">
@@ -981,7 +981,7 @@
   <div id="pdf-print-container">
     <div class="pdf-document">
       <div class="pdf-kop">
-        <img class="pdf-kop-logo" src="4777cc66.jpg" alt="Logo CV" />
+        <img class="pdf-kop-logo" src="https://i.ibb.co.com/PvH5K6jn/LOGO-POLOS-1.png" alt="Logo CV" crossorigin="anonymous" />
         <div class="pdf-kop-info">
           <div class="pdf-kop-title">Laporan Keuangan</div>
           <div class="pdf-kop-company">CV. LANANG 2 BAHAGIA</div>
@@ -1487,14 +1487,12 @@
       const bulan = els.filterBulan.value;
       const monthTx = transactions.filter((t) => t.bulan === bulan);
 
-      // 1. Judul & Periode
       document.getElementById("pdfBulanPeriode").textContent = formatBulanTampil(bulan).toUpperCase();
 
       const today = new Date();
       const formatTglHariIni = `${today.getDate()} ${BULAN_NAMA[String(today.getMonth() + 1).padStart(2, "0")]} ${today.getFullYear()}`;
       document.getElementById("pdfSignDate").textContent = formatTglHariIni;
 
-      // 2. Kalkulasi Total
       let sumIn = 0;
       let sumOut = 0;
       monthTx.forEach((t) => {
@@ -1509,7 +1507,6 @@
       document.getElementById("pdfTotalSaldo").textContent = formatRupiah(saldo);
       document.getElementById("pdfTotalSaldo").className = `pdf-box-value ${saldo >= 0 ? "in" : "out"}`;
 
-      // 3. Rekap Per Poin
       const pdfPointBody = document.getElementById("pdfPointTableBody");
       pdfPointBody.innerHTML = CATEGORIES.map((kat, idx) => {
         const items = monthTx.filter((t) => t.kategori === kat);
@@ -1535,7 +1532,6 @@
         </tr>
       `;
 
-      // 4. Tabel Detail Transaksi
       const pdfTxBody = document.getElementById("pdfTxTableBody");
       const sortedTx = [...monthTx].sort((a, b) => String(a.tanggal).localeCompare(String(b.tanggal)));
 
@@ -1555,7 +1551,6 @@
         }).join("");
       }
 
-      // 5. Eksekusi Ekspor html2pdf
       const element = document.getElementById("pdf-print-container");
       element.style.display = "block";
 
