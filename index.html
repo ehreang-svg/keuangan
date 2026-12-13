@@ -334,10 +334,6 @@
       align-items: end;
     }
 
-    .span-2 {
-      grid-column: span 2;
-    }
-
     .form-actions {
       display: flex;
       gap: 10px;
@@ -384,6 +380,15 @@
 
     .btn-outline:hover:not(:disabled) {
       background: var(--surface-subtle);
+    }
+
+    .btn-print {
+      background: #0f172a;
+      color: #fff;
+    }
+
+    .btn-print:hover:not(:disabled) {
+      background: #1e293b;
     }
 
     .btn-sm {
@@ -576,15 +581,156 @@
       transform: translateY(0);
     }
 
+    /* Formal Print Sheet (Hidden on screen, shown on print/PDF) */
+    .print-sheet {
+      display: none;
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 14mm 14mm 16mm 14mm;
+      }
+
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        padding: 0 !important;
+        font-family: "Times New Roman", Georgia, serif;
+        font-size: 11pt;
+        line-height: 1.4;
+      }
+
+      .topbar,
+      .container,
+      .mobile-bottom-nav,
+      .toast,
+      .no-print {
+        display: none !important;
+      }
+
+      .print-sheet {
+        display: block !important;
+        width: 100%;
+      }
+
+      .print-kop {
+        text-align: center;
+        border-bottom: 2.5px solid #0f172a;
+        padding-bottom: 10px;
+        margin-bottom: 14px;
+      }
+
+      .print-kop h1 {
+        font-size: 15pt;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-bottom: 3px;
+      }
+
+      .print-kop .print-sub {
+        font-size: 10pt;
+        color: #334155;
+      }
+
+      .print-meta {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 14px;
+        font-size: 10pt;
+      }
+
+      .print-meta td {
+        padding: 3px 6px;
+        border: none;
+      }
+
+      .print-meta td.label-col {
+        width: 140px;
+        font-weight: bold;
+      }
+
+      .print-section-title {
+        font-size: 11.5pt;
+        font-weight: bold;
+        margin: 14px 0 6px;
+        padding-bottom: 3px;
+        border-bottom: 1px solid #475569;
+      }
+
+      table.print-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 9.5pt;
+        margin-bottom: 14px;
+      }
+
+      table.print-table th,
+      table.print-table td {
+        border: 1px solid #334155;
+        padding: 6px 8px;
+        text-align: left;
+      }
+
+      table.print-table th {
+        background: #f1f5f9 !important;
+        color: #0f172a !important;
+        font-weight: bold;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      table.print-table th.right,
+      table.print-table td.right {
+        text-align: right;
+      }
+
+      table.print-table tr.total-row td {
+        font-weight: bold;
+        background: #f8fafc !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      table.print-table tr,
+      .print-sign-grid {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .print-sign-grid {
+        margin-top: 24px;
+        display: table;
+        width: 100%;
+        font-size: 10pt;
+      }
+
+      .print-sign-col {
+        display: table-cell;
+        width: 50%;
+        text-align: center;
+        vertical-align: top;
+      }
+
+      .print-sign-space {
+        height: 58px;
+      }
+
+      .print-sign-line {
+        display: inline-block;
+        min-width: 170px;
+        border-top: 1px solid #0f172a;
+        padding-top: 3px;
+        font-weight: bold;
+      }
+    }
+
     @media (max-width: 960px) {
       .filter-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
       .form-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-      .span-2 {
-        grid-column: span 2;
       }
     }
 
@@ -614,9 +760,6 @@
       .form-grid {
         grid-template-columns: 1fr;
       }
-      .span-2 {
-        grid-column: span 1;
-      }
       .table-wrap {
         display: none;
       }
@@ -636,7 +779,7 @@
   </style>
 </head>
 <body>
-  <header class="topbar">
+  <header class="topbar no-print">
     <div class="topbar-inner">
       <div class="brand">
         <div class="brand-icon">Rp</div>
@@ -650,6 +793,7 @@
           <span class="status-dot"></span>
           <span id="syncText">Menyiapkan...</span>
         </span>
+        <button id="btnPrintPdf" class="btn-print btn-sm" type="button">Cetak / Simpan PDF</button>
         <button id="btnRefresh" class="btn-outline btn-sm" type="button">Muat Ulang</button>
       </div>
     </div>
@@ -663,9 +807,10 @@
           <h2 class="section-title">Rekap Bulanan Per Poin</h2>
           <p class="section-sub">Periode aktif: <strong id="labelBulanRekap">-</strong></p>
         </div>
+        <button id="btnPrintSection" class="btn-print btn-sm no-print" type="button">Cetak Laporan Formal (PDF)</button>
       </div>
 
-      <div class="filter-grid">
+      <div class="filter-grid no-print">
         <div class="field">
           <label for="filterBulan">Bulan Rekap</label>
           <select id="filterBulan"></select>
@@ -713,7 +858,7 @@
     </section>
 
     <!-- Form Input / Edit -->
-    <section id="sec-form" class="card">
+    <section id="sec-form" class="card no-print">
       <div class="section-header">
         <div>
           <h2 id="formTitle" class="section-title">Tambah Transaksi Baru</h2>
@@ -794,13 +939,78 @@
     </section>
   </main>
 
-  <nav class="mobile-bottom-nav" aria-label="Navigasi Cepat">
+  <!-- Lembar Laporan Formal Khusus Cetak / PDF -->
+  <div id="printSheet" class="print-sheet tabular">
+    <div class="print-kop">
+      <h1>Laporan Pertanggungjawaban Keuangan</h1>
+      <div class="print-sub">Rekapitulasi Pemasukan &amp; Pengeluaran Per Poin (Warung &amp; PS · GAS 13kg · Perlengkapan Mayit · Pertanian)</div>
+    </div>
+
+    <table class="print-meta">
+      <tr>
+        <td class="label-col">Periode Laporan</td>
+        <td>: <span id="printPeriode">-</span></td>
+        <td class="label-col">Tanggal Cetak</td>
+        <td>: <span id="printTanggalCetak">-</span></td>
+      </tr>
+      <tr>
+        <td class="label-col">Filter Poin</td>
+        <td>: <span id="printFilterPoin">Semua Poin</span></td>
+        <td class="label-col">Filter Jenis</td>
+        <td>: <span id="printFilterJenis">Semua Jenis</span></td>
+      </tr>
+    </table>
+
+    <div class="print-section-title">A. Rekapitulasi Bulanan Per Poin</div>
+    <table class="print-table">
+      <thead>
+        <tr>
+          <th style="width:36px;">No</th>
+          <th>Poin / Unit Usaha</th>
+          <th class="right">Pemasukan</th>
+          <th class="right">Pengeluaran</th>
+          <th class="right">Saldo Bersih</th>
+        </tr>
+      </thead>
+      <tbody id="printRekapBody"></tbody>
+    </table>
+
+    <div class="print-section-title">B. Rincian Transaksi</div>
+    <table class="print-table">
+      <thead>
+        <tr>
+          <th style="width:34px;">No</th>
+          <th style="width:92px;">Tanggal</th>
+          <th>Poin / Kategori</th>
+          <th style="width:95px;">Jenis</th>
+          <th>Keterangan</th>
+          <th class="right" style="width:120px;">Nominal</th>
+        </tr>
+      </thead>
+      <tbody id="printDetailBody"></tbody>
+    </table>
+
+    <div class="print-sign-grid">
+      <div class="print-sign-col">
+        <div>Mengetahui / Menyetujui,</div>
+        <div class="print-sign-space"></div>
+        <div class="print-sign-line">Penanggung Jawab</div>
+      </div>
+      <div class="print-sign-col">
+        <div>Dibuat Oleh,</div>
+        <div class="print-sign-space"></div>
+        <div class="print-sign-line">Bendahara / Pengelola</div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="mobile-bottom-nav no-print" aria-label="Navigasi Cepat">
     <a href="#sec-rekap">Rekap</a>
     <a href="#sec-riwayat">Riwayat</a>
     <a href="#sec-form" class="cta">+ Transaksi</a>
   </nav>
 
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="toast" class="toast no-print" role="status" aria-live="polite"></div>
 
   <script>
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxyMtc0_oAtuW2dUENeXoZo1AWl1QGELvsthnwEhFaPVGmQIWrnH4s5bU6Vf2OqpSEh/exec";
@@ -818,6 +1028,8 @@
     const els = {
       syncText: document.getElementById("syncText"),
       btnRefresh: document.getElementById("btnRefresh"),
+      btnPrintPdf: document.getElementById("btnPrintPdf"),
+      btnPrintSection: document.getElementById("btnPrintSection"),
       filterBulan: document.getElementById("filterBulan"),
       filterKategori: document.getElementById("filterKategori"),
       filterJenis: document.getElementById("filterJenis"),
@@ -841,7 +1053,13 @@
       countTx: document.getElementById("countTx"),
       txTableBody: document.getElementById("txTableBody"),
       txMobileList: document.getElementById("txMobileList"),
-      toast: document.getElementById("toast")
+      toast: document.getElementById("toast"),
+      printPeriode: document.getElementById("printPeriode"),
+      printTanggalCetak: document.getElementById("printTanggalCetak"),
+      printFilterPoin: document.getElementById("printFilterPoin"),
+      printFilterJenis: document.getElementById("printFilterJenis"),
+      printRekapBody: document.getElementById("printRekapBody"),
+      printDetailBody: document.getElementById("printDetailBody")
     };
 
     function formatRupiah(num) {
@@ -850,6 +1068,13 @@
         currency: "IDR",
         maximumFractionDigits: 0
       }).format(Number(num) || 0);
+    }
+
+    function formatBulanLabel(ym) {
+      if (!ym || !/^\d{4}-\d{2}$/.test(ym)) return ym || "-";
+      const [y, m] = ym.split("-");
+      const d = new Date(Number(y), Number(m) - 1, 1);
+      return new Intl.DateTimeFormat("id-ID", { month: "long", year: "numeric" }).format(d);
     }
 
     function escapeHtml(str) {
@@ -960,9 +1185,30 @@
       }
     }
 
+    function getFilteredTransactions() {
+      const bulan = els.filterBulan.value;
+      const kat = els.filterKategori.value;
+      const jenis = els.filterJenis.value;
+      const keyword = els.searchKet.value.trim().toLowerCase();
+
+      return transactions
+        .filter((t) => (!bulan || t.bulan === bulan))
+        .filter((t) => kat === "SEMUA" || t.kategori === kat)
+        .filter((t) => jenis === "SEMUA" || t.jenis === jenis)
+        .filter((t) => {
+          if (!keyword) return true;
+          return (
+            String(t.keterangan || "").toLowerCase().includes(keyword) ||
+            String(t.id || "").toLowerCase().includes(keyword) ||
+            String(t.kategori || "").toLowerCase().includes(keyword)
+          );
+        })
+        .sort((a, b) => String(b.tanggal).localeCompare(String(a.tanggal)));
+    }
+
     function renderRekapBulanan() {
       const bulan = els.filterBulan.value;
-      els.labelBulanRekap.textContent = bulan || "-";
+      els.labelBulanRekap.textContent = bulan ? `${formatBulanLabel(bulan)} (${bulan})` : "-";
 
       const monthTx = transactions.filter((t) => t.bulan === bulan);
 
@@ -1016,25 +1262,7 @@
     }
 
     function renderTransactions() {
-      const bulan = els.filterBulan.value;
-      const kat = els.filterKategori.value;
-      const jenis = els.filterJenis.value;
-      const keyword = els.searchKet.value.trim().toLowerCase();
-
-      const filtered = transactions
-        .filter((t) => (!bulan || t.bulan === bulan))
-        .filter((t) => kat === "SEMUA" || t.kategori === kat)
-        .filter((t) => jenis === "SEMUA" || t.jenis === jenis)
-        .filter((t) => {
-          if (!keyword) return true;
-          return (
-            String(t.keterangan || "").toLowerCase().includes(keyword) ||
-            String(t.id || "").toLowerCase().includes(keyword) ||
-            String(t.kategori || "").toLowerCase().includes(keyword)
-          );
-        })
-        .sort((a, b) => String(b.tanggal).localeCompare(String(a.tanggal)));
-
+      const filtered = getFilteredTransactions();
       els.countTx.textContent = filtered.length;
 
       if (filtered.length === 0) {
@@ -1101,6 +1329,102 @@
         .join("");
     }
 
+    function buildFormalPrintSheet() {
+      const bulan = els.filterBulan.value;
+      const katFilter = els.filterKategori.value;
+      const jenisFilter = els.filterJenis.value;
+
+      els.printPeriode.textContent = bulan ? `${formatBulanLabel(bulan)} (${bulan})` : "Semua Periode";
+      els.printTanggalCetak.textContent = new Intl.DateTimeFormat("id-ID", {
+        day: "2-digit",
+        month: "long",
+        year: "numeric"
+      }).format(new Date());
+      els.printFilterPoin.textContent = katFilter === "SEMUA" ? "Semua Poin" : katFilter;
+      els.printFilterJenis.textContent = jenisFilter === "SEMUA" ? "Semua Jenis" : jenisFilter;
+
+      const monthTx = transactions.filter((t) => (!bulan || t.bulan === bulan));
+      let grandIn = 0;
+      let grandOut = 0;
+
+      const rekapRows = CATEGORIES.map((kat, idx) => {
+        const items = monthTx.filter((t) => t.kategori === kat);
+        const masuk = items
+          .filter((t) => t.jenis === "Pemasukan")
+          .reduce((acc, cur) => acc + (Number(cur.nominal) || 0), 0);
+        const keluar = items
+          .filter((t) => t.jenis === "Pengeluaran")
+          .reduce((acc, cur) => acc + (Number(cur.nominal) || 0), 0);
+        const saldo = masuk - keluar;
+
+        grandIn += masuk;
+        grandOut += keluar;
+
+        return `
+          <tr>
+            <td>${idx + 1}</td>
+            <td>${escapeHtml(kat)}</td>
+            <td class="right">${formatRupiah(masuk)}</td>
+            <td class="right">${formatRupiah(keluar)}</td>
+            <td class="right">${formatRupiah(saldo)}</td>
+          </tr>
+        `;
+      }).join("");
+
+      const grandSaldo = grandIn - grandOut;
+      els.printRekapBody.innerHTML = `${rekapRows}
+        <tr class="total-row">
+          <td colspan="2">Jumlah Total</td>
+          <td class="right">${formatRupiah(grandIn)}</td>
+          <td class="right">${formatRupiah(grandOut)}</td>
+          <td class="right">${formatRupiah(grandSaldo)}</td>
+        </tr>
+      `;
+
+      const detailList = getFilteredTransactions().slice().sort((a, b) => String(a.tanggal).localeCompare(String(b.tanggal)));
+      if (detailList.length === 0) {
+        els.printDetailBody.innerHTML = `
+          <tr>
+            <td colspan="6" style="text-align:center;">Tidak ada data transaksi untuk periode/filter ini.</td>
+          </tr>
+        `;
+      } else {
+        let sumDetailIn = 0;
+        let sumDetailOut = 0;
+        const detailRows = detailList.map((t, i) => {
+          const nom = Number(t.nominal) || 0;
+          if (t.jenis === "Pemasukan") sumDetailIn += nom;
+          if (t.jenis === "Pengeluaran") sumDetailOut += nom;
+          return `
+            <tr>
+              <td>${i + 1}</td>
+              <td>${escapeHtml(t.tanggal)}</td>
+              <td>${escapeHtml(t.kategori)}</td>
+              <td>${escapeHtml(t.jenis)}</td>
+              <td>${escapeHtml(t.keterangan)}</td>
+              <td class="right">${formatRupiah(nom)}</td>
+            </tr>
+          `;
+        }).join("");
+
+        els.printDetailBody.innerHTML = `${detailRows}
+          <tr class="total-row">
+            <td colspan="5">Total Pemasukan Rincian</td>
+            <td class="right">${formatRupiah(sumDetailIn)}</td>
+          </tr>
+          <tr class="total-row">
+            <td colspan="5">Total Pengeluaran Rincian</td>
+            <td class="right">${formatRupiah(sumDetailOut)}</td>
+          </tr>
+        `;
+      }
+    }
+
+    function openFormalPrint() {
+      buildFormalPrintSheet();
+      window.print();
+    }
+
     function renderAll() {
       renderRekapBulanan();
       renderTransactions();
@@ -1165,6 +1489,8 @@
 
     els.btnCancelEdit.addEventListener("click", resetForm);
     els.btnRefresh.addEventListener("click", () => loadTransactions(true));
+    els.btnPrintPdf.addEventListener("click", openFormalPrint);
+    els.btnPrintSection.addEventListener("click", openFormalPrint);
     els.filterBulan.addEventListener("change", renderAll);
     els.filterKategori.addEventListener("change", renderTransactions);
     els.filterJenis.addEventListener("change", renderTransactions);
