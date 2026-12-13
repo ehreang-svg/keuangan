@@ -4,21 +4,30 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Keuangan Usaha & Sosial — Rekap Bulanan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f4f6fb;
-      --card: #ffffff;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
       --text: #0f172a;
+      --text-secondary: #475569;
       --muted: #64748b;
       --border: #e2e8f0;
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
-      --income: #16a34a;
-      --income-bg: #dcfce7;
-      --expense: #dc2626;
-      --expense-bg: #fee2e2;
-      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
-      --radius: 14px;
+      --primary: #1d4ed8;
+      --primary-dark: #1e40af;
+      --primary-soft: #eff6ff;
+      --income: #15803d;
+      --income-soft: #dcfce7;
+      --expense: #b91c1c;
+      --expense-soft: #fee2e2;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px -4px rgba(15, 23, 42, 0.07);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 9px;
     }
 
     * {
@@ -27,317 +36,642 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.5;
-      padding: 20px;
+      padding-bottom: 84px;
     }
 
-    .container {
-      max-width: 1200px;
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1240px;
       margin: 0 auto;
-    }
-
-    header {
+      padding: 14px 20px;
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      margin-bottom: 20px;
     }
 
-    header h1 {
-      font-size: 1.45rem;
-      font-weight: 700;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
     }
 
-    header p {
-      font-size: 0.88rem;
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #1d4ed8, #0ea5e9);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+      box-shadow: 0 6px 14px rgba(29, 78, 216, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 1.12rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand p {
+      font-size: 0.78rem;
       color: var(--muted);
     }
 
-    .header-actions {
+    .header-controls {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
     }
 
-    .status-badge {
-      font-size: 0.8rem;
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
       padding: 6px 12px;
       border-radius: 999px;
-      background: #e0e7ff;
-      color: #1e40af;
-      font-weight: 600;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border: 1px solid #bfdbfe;
+      max-width: 220px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
-    button {
-      cursor: pointer;
-      border: none;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 0.9rem;
-      padding: 10px 16px;
-      transition: 0.15s ease;
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+      flex-shrink: 0;
     }
 
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
+    /* Main Container */
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 22px 20px 20px;
     }
 
-    .btn-primary:hover {
-      background: var(--primary-hover);
-    }
-
-    .btn-secondary {
-      background: #fff;
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    .btn-secondary:hover {
-      background: #f8fafc;
-    }
-
-    .btn-sm {
-      padding: 6px 10px;
-      font-size: 0.78rem;
-      border-radius: 8px;
-    }
-
-    .btn-edit {
-      background: #eff6ff;
-      color: #1d4ed8;
-    }
-
-    .btn-delete {
-      background: #fef2f2;
-      color: #b91c1c;
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      padding: 18px;
-      margin-bottom: 20px;
-    }
-
-    .card-title {
-      font-size: 1rem;
-      font-weight: 700;
-      margin-bottom: 14px;
+    .section-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
       gap: 8px;
     }
 
-    .summary-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
+    .section-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      padding: 20px;
       margin-bottom: 20px;
     }
 
-    .stat-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      box-shadow: var(--shadow);
-    }
-
-    .stat-label {
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-
-    .stat-value {
-      font-size: 1.3rem;
-      font-weight: 800;
-    }
-
-    .text-income { color: var(--income); }
-    .text-expense { color: var(--expense); }
-
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: end;
-      margin-bottom: 18px;
-    }
-
-    .form-grid {
+    /* Filter Bar */
+    .filter-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 12px;
-      align-items: end;
     }
 
     .field {
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 6px;
     }
 
     label {
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: #334155;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-secondary);
     }
 
     input, select {
       width: 100%;
-      padding: 9px 11px;
+      padding: 10px 12px;
       border: 1px solid var(--border);
-      border-radius: 9px;
-      font-size: 0.9rem;
-      background: #fff;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-family: inherit;
+      background: var(--surface);
       color: var(--text);
+      transition: border-color 0.15s, box-shadow 0.15s;
     }
 
     input:focus, select:focus {
-      outline: 2px solid rgba(37, 99, 235, 0.2);
+      outline: none;
       border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
     }
 
+    /* Summary KPI Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin: 18px 0 22px;
+    }
+
+    .kpi-card {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .kpi-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: var(--primary);
+    }
+
+    .kpi-card.kpi-in::before { background: var(--income); }
+    .kpi-card.kpi-out::before { background: var(--expense); }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .kpi-value {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .text-in { color: var(--income); }
+    .text-out { color: var(--expense); }
+
+    /* Point Cards Grid */
     .point-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 14px;
     }
 
     .point-card {
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      background: #fafcff;
+      border-radius: var(--radius-md);
+      padding: 16px;
+      transition: transform 0.15s, box-shadow 0.15s;
     }
 
-    .point-header {
-      font-weight: 700;
-      font-size: 0.98rem;
-      margin-bottom: 10px;
-      padding-bottom: 6px;
-      border-bottom: 1px dashed var(--border);
+    .point-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
     }
 
-    .point-row {
+    .point-top {
       display: flex;
       justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .point-name {
+      font-weight: 700;
+      font-size: 0.96rem;
+    }
+
+    .point-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+
+    .point-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .metric-box {
+      background: var(--surface-subtle);
+      border-radius: 10px;
+      padding: 9px 10px;
+    }
+
+    .metric-caption {
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .metric-num {
       font-size: 0.86rem;
-      margin: 5px 0;
-    }
-
-    .point-saldo {
-      margin-top: 8px;
-      padding-top: 8px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
       font-weight: 700;
-      font-size: 0.92rem;
+      word-break: break-word;
     }
 
+    /* Form Grid */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 12px;
+      align-items: end;
+    }
+
+    .span-2 {
+      grid-column: span 2;
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin-top: 14px;
+    }
+
+    /* Buttons */
+    button {
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.86rem;
+      border-radius: var(--radius-sm);
+      border: none;
+      cursor: pointer;
+      padding: 10px 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: 0.15s ease;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.22);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-dark);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background: var(--surface-subtle);
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 0.76rem;
+      border-radius: 8px;
+    }
+
+    .btn-edit {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+
+    .btn-del {
+      background: var(--expense-soft);
+      color: var(--expense);
+    }
+
+    /* Table & Mobile Cards */
     .table-wrap {
       overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
     }
 
-    th, td {
-      padding: 10px 12px;
+    th {
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      padding: 12px 14px;
       text-align: left;
       border-bottom: 1px solid var(--border);
       white-space: nowrap;
     }
 
-    th {
-      background: #f8fafc;
-      font-weight: 700;
-      color: #334155;
+    td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
     }
 
-    td.num, th.num {
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: #fafcff;
+    }
+
+    th.right, td.right {
       text-align: right;
     }
 
     .badge {
       display: inline-block;
-      padding: 3px 9px;
+      padding: 3px 10px;
       border-radius: 999px;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 700;
     }
 
     .badge-in {
-      background: var(--income-bg);
+      background: var(--income-soft);
       color: var(--income);
     }
 
     .badge-out {
-      background: var(--expense-bg);
+      background: var(--expense-soft);
       color: var(--expense);
     }
 
+    .action-group {
+      display: inline-flex;
+      gap: 6px;
+    }
+
+    .mobile-tx-list {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .tx-mobile-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      background: var(--surface);
+    }
+
+    .tx-m-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .tx-m-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .tx-m-nom {
+      font-weight: 800;
+      font-size: 0.95rem;
+      white-space: nowrap;
+    }
+
+    .tx-m-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .tx-m-foot {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+
+    /* Bottom Mobile Bar */
+    .mobile-bottom-nav {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 45;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      padding: 8px 12px;
+      gap: 8px;
+    }
+
+    .mobile-bottom-nav a {
+      flex: 1;
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-align: center;
+      padding: 8px 6px;
+      border-radius: 10px;
+      background: var(--surface-subtle);
+    }
+
+    .mobile-bottom-nav a.cta {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* Toast */
     .toast {
       position: fixed;
-      bottom: 20px;
-      right: 20px;
+      bottom: 24px;
+      right: 24px;
+      max-width: 380px;
       background: #0f172a;
       color: #fff;
       padding: 12px 16px;
-      border-radius: 10px;
-      font-size: 0.86rem;
-      box-shadow: var(--shadow);
+      border-radius: 12px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      box-shadow: var(--shadow-md);
       opacity: 0;
       pointer-events: none;
-      transform: translateY(8px);
+      transform: translateY(10px);
       transition: 0.2s ease;
-      z-index: 99;
+      z-index: 100;
     }
 
     .toast.show {
       opacity: 1;
       transform: translateY(0);
     }
+
+    @media (max-width: 960px) {
+      .filter-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .form-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .span-2 {
+        grid-column: span 2;
+      }
+    }
+
+    @media (max-width: 700px) {
+      body {
+        padding-bottom: 76px;
+      }
+      .container {
+        padding: 14px 14px 16px;
+      }
+      .topbar-inner {
+        padding: 12px 14px;
+      }
+      .brand p {
+        display: none;
+      }
+      .card {
+        padding: 15px;
+        border-radius: 14px;
+        margin-bottom: 14px;
+      }
+      .kpi-grid,
+      .point-grid {
+        grid-template-columns: 1fr;
+      }
+      .filter-grid,
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .span-2 {
+        grid-column: span 1;
+      }
+      .table-wrap {
+        display: none;
+      }
+      .mobile-tx-list {
+        display: flex;
+      }
+      .mobile-bottom-nav {
+        display: flex;
+      }
+      .toast {
+        left: 14px;
+        right: 14px;
+        bottom: 72px;
+        max-width: none;
+      }
+    }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div>
-        <h1>Pemasukan &amp; Pengeluaran</h1>
-        <p>Rekap bulanan per poin: Warung &amp; PS, GAS 13kg, Perlengkapan mayit, dan Pertanian</p>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">Rp</div>
+        <div>
+          <h1>Keuangan Usaha &amp; Sosial</h1>
+          <p>Warung &amp; PS · GAS 13kg · Perlengkapan mayit · Pertanian</p>
+        </div>
       </div>
-      <div class="header-actions">
-        <span id="syncStatus" class="status-badge">Menyiapkan...</span>
-        <button id="btnRefresh" class="btn-secondary" type="button">Muat Ulang</button>
+      <div class="header-controls">
+        <span id="syncStatus" class="status-pill" title="Status sinkronisasi">
+          <span class="status-dot"></span>
+          <span id="syncText">Menyiapkan...</span>
+        </span>
+        <button id="btnRefresh" class="btn-outline btn-sm" type="button">Muat Ulang</button>
       </div>
-    </header>
+    </div>
+  </header>
 
-    <!-- Filter Bulan & Kategori -->
-    <div class="card">
-      <div class="filter-bar">
+  <main class="container">
+    <!-- Filter & Rekap Bulanan -->
+    <section id="sec-rekap" class="card">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Rekap Bulanan Per Poin</h2>
+          <p class="section-sub">Periode aktif: <strong id="labelBulanRekap">-</strong></p>
+        </div>
+      </div>
+
+      <div class="filter-grid">
         <div class="field">
-          <label for="filterBulan">Bulan Rekap (YYYY-MM)</label>
+          <label for="filterBulan">Bulan Rekap</label>
           <select id="filterBulan"></select>
         </div>
         <div class="field">
-          <label for="filterKategori">Filter Poin / Kategori</label>
+          <label for="filterKategori">Poin / Kategori</label>
           <select id="filterKategori">
             <option value="SEMUA">Semua Poin</option>
             <option value="Warung dan PS">Warung dan PS</option>
@@ -355,86 +689,91 @@
           </select>
         </div>
         <div class="field">
-          <label for="searchKet">Cari Keterangan / ID</label>
-          <input id="searchKet" type="text" placeholder="Ketik kata kunci..." />
+          <label for="searchKet">Cari Keterangan</label>
+          <input id="searchKet" type="text" placeholder="Cari catatan atau ID..." />
         </div>
       </div>
 
-      <!-- Ringkasan Bulan Terpilih -->
-      <div class="summary-grid">
-        <div class="stat-card">
-          <div class="stat-label">Pemasukan Bulan Ini</div>
-          <div id="totalPemasukan" class="stat-value text-income">Rp 0</div>
+      <div class="kpi-grid tabular">
+        <div class="kpi-card kpi-in">
+          <div class="kpi-label">Total Pemasukan Bulan Ini</div>
+          <div id="totalPemasukan" class="kpi-value text-in">Rp 0</div>
         </div>
-        <div class="stat-card">
-          <div class="stat-label">Pengeluaran Bulan Ini</div>
-          <div id="totalPengeluaran" class="stat-value text-expense">Rp 0</div>
+        <div class="kpi-card kpi-out">
+          <div class="kpi-label">Total Pengeluaran Bulan Ini</div>
+          <div id="totalPengeluaran" class="kpi-value text-out">Rp 0</div>
         </div>
-        <div class="stat-card">
-          <div class="stat-label">Saldo Bersih Bulan Ini</div>
-          <div id="saldoBulan" class="stat-value">Rp 0</div>
+        <div class="kpi-card">
+          <div class="kpi-label">Saldo Bersih Bulan Ini</div>
+          <div id="saldoBulan" class="kpi-value">Rp 0</div>
         </div>
       </div>
 
-      <!-- Rekap Bulanan Per Poin -->
-      <div class="card-title">
-        <span>Rekap Bulanan Per Poin (<span id="labelBulanRekap">-</span>)</span>
-      </div>
-      <div id="rekapPerPoin" class="point-grid"></div>
-    </div>
+      <div id="rekapPerPoin" class="point-grid tabular"></div>
+    </section>
 
-    <!-- Form Input / Edit Transaksi -->
-    <div class="card">
-      <div class="card-title">
-        <span id="formTitle">Tambah Transaksi Baru</span>
-        <button id="btnCancelEdit" class="btn-secondary btn-sm" type="button" style="display:none;">Batal Edit</button>
+    <!-- Form Input / Edit -->
+    <section id="sec-form" class="card">
+      <div class="section-header">
+        <div>
+          <h2 id="formTitle" class="section-title">Tambah Transaksi Baru</h2>
+          <p class="section-sub">Data otomatis tersimpan ke Google Spreadsheet</p>
+        </div>
+        <button id="btnCancelEdit" class="btn-outline btn-sm" type="button" style="display:none;">Batal Edit</button>
       </div>
-      <form id="txForm" class="form-grid">
+
+      <form id="txForm">
         <input type="hidden" id="txId" />
-        <div class="field">
-          <label for="txTanggal">Tanggal</label>
-          <input type="date" id="txTanggal" required />
+        <div class="form-grid">
+          <div class="field">
+            <label for="txTanggal">Tanggal</label>
+            <input type="date" id="txTanggal" required />
+          </div>
+          <div class="field">
+            <label for="txBulan">Bulan (YYYY-MM)</label>
+            <input type="month" id="txBulan" required />
+          </div>
+          <div class="field">
+            <label for="txKategori">Poin / Kategori</label>
+            <select id="txKategori" required>
+              <option value="Warung dan PS">Warung dan PS</option>
+              <option value="GAS 13kg">GAS 13kg</option>
+              <option value="Perlengkapan mayit">Perlengkapan mayit</option>
+              <option value="Pertanian">Pertanian</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="txJenis">Jenis</label>
+            <select id="txJenis" required>
+              <option value="Pemasukan">Pemasukan</option>
+              <option value="Pengeluaran">Pengeluaran</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="txNominal">Nominal (Rp)</label>
+            <input type="number" id="txNominal" min="1" step="1" placeholder="50000" required />
+          </div>
+          <div class="field">
+            <label for="txKeterangan">Keterangan</label>
+            <input type="text" id="txKeterangan" placeholder="Contoh: Setoran harian" required />
+          </div>
         </div>
-        <div class="field">
-          <label for="txBulan">Bulan (Otomatis YYYY-MM)</label>
-          <input type="month" id="txBulan" required />
-        </div>
-        <div class="field">
-          <label for="txKategori">Poin / Kategori</label>
-          <select id="txKategori" required>
-            <option value="Warung dan PS">Warung dan PS</option>
-            <option value="GAS 13kg">GAS 13kg</option>
-            <option value="Perlengkapan mayit">Perlengkapan mayit</option>
-            <option value="Pertanian">Pertanian</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="txJenis">Jenis</label>
-          <select id="txJenis" required>
-            <option value="Pemasukan">Pemasukan</option>
-            <option value="Pengeluaran">Pengeluaran</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="txNominal">Nominal (Rp)</label>
-          <input type="number" id="txNominal" min="1" step="1" placeholder="Contoh: 50000" required />
-        </div>
-        <div class="field">
-          <label for="txKeterangan">Keterangan</label>
-          <input type="text" id="txKeterangan" placeholder="Catatan transaksi..." required />
-        </div>
-        <div class="field">
+        <div class="form-actions">
           <button id="btnSubmit" class="btn-primary" type="submit">Simpan Transaksi</button>
         </div>
       </form>
-    </div>
+    </section>
 
-    <!-- Tabel Daftar Transaksi -->
-    <div class="card">
-      <div class="card-title">
-        <span>Daftar Transaksi (<span id="countTx">0</span> data)</span>
+    <!-- Daftar Transaksi -->
+    <section id="sec-riwayat" class="card">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Riwayat Transaksi (<span id="countTx">0</span>)</h2>
+          <p class="section-sub">Urutan tanggal terbaru di atas</p>
+        </div>
       </div>
-      <div class="table-wrap">
+
+      <div class="table-wrap tabular">
         <table>
           <thead>
             <tr>
@@ -443,21 +782,29 @@
               <th>Poin / Kategori</th>
               <th>Jenis</th>
               <th>Keterangan</th>
-              <th class="num">Nominal</th>
-              <th>Aksi</th>
+              <th class="right">Nominal</th>
+              <th class="right">Aksi</th>
             </tr>
           </thead>
           <tbody id="txTableBody"></tbody>
         </table>
       </div>
-    </div>
-  </div>
 
-  <div id="toast" class="toast"></div>
+      <div id="txMobileList" class="mobile-tx-list tabular"></div>
+    </section>
+  </main>
+
+  <nav class="mobile-bottom-nav" aria-label="Navigasi Cepat">
+    <a href="#sec-rekap">Rekap</a>
+    <a href="#sec-riwayat">Riwayat</a>
+    <a href="#sec-form" class="cta">+ Transaksi</a>
+  </nav>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script>
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxyMtc0_oAtuW2dUENeXoZo1AWl1QGELvsthnwEhFaPVGmQIWrnH4s5bU6Vf2OqpSEh/exec";
-    const CACHE_KEY = "keuangan_poin_cache_v1";
+    const CACHE_KEY = "keuangan_poin_cache_v2";
     const CATEGORIES = [
       "Warung dan PS",
       "GAS 13kg",
@@ -469,7 +816,7 @@
     let isSubmitting = false;
 
     const els = {
-      syncStatus: document.getElementById("syncStatus"),
+      syncText: document.getElementById("syncText"),
       btnRefresh: document.getElementById("btnRefresh"),
       filterBulan: document.getElementById("filterBulan"),
       filterKategori: document.getElementById("filterKategori"),
@@ -493,6 +840,7 @@
       btnSubmit: document.getElementById("btnSubmit"),
       countTx: document.getElementById("countTx"),
       txTableBody: document.getElementById("txTableBody"),
+      txMobileList: document.getElementById("txMobileList"),
       toast: document.getElementById("toast")
     };
 
@@ -504,10 +852,19 @@
       }).format(Number(num) || 0);
     }
 
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
     function showToast(msg) {
       els.toast.textContent = msg;
       els.toast.classList.add("show");
-      setTimeout(() => els.toast.classList.remove("show"), 2600);
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => els.toast.classList.remove("show"), 3200);
     }
 
     function setDefaultDate() {
@@ -529,26 +886,27 @@
       const prevSelected = els.filterBulan.value || currentMonth;
 
       els.filterBulan.innerHTML = sorted
-        .map((m) => `<option value="${m}">${m}</option>`)
+        .map((m) => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`)
         .join("");
 
       els.filterBulan.value = sorted.includes(prevSelected) ? prevSelected : currentMonth;
     }
 
     async function loadTransactions(showMsg = false) {
-      els.syncStatus.textContent = "Memuat data...";
+      els.syncText.textContent = "Menyinkronkan...";
       try {
         const res = await fetch(`${APPS_SCRIPT_URL}?t=${Date.now()}`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const json = await res.json();
         if (json.status === "success" && Array.isArray(json.data)) {
           transactions = json.data;
           localStorage.setItem(CACHE_KEY, JSON.stringify(transactions));
-          els.syncStatus.textContent = "Tersinkronisasi";
+          els.syncText.textContent = "Tersinkronisasi";
           populateMonthFilter();
           renderAll();
-          if (showMsg) showToast("Data berhasil diperbarui dari Spreadsheet");
+          if (showMsg) showToast("Data berhasil dimuat dari Spreadsheet");
         } else {
-          throw new Error(json.message || "Format respon tidak valid");
+          throw new Error(json.message || "Respon Apps Script tidak sukses");
         }
       } catch (err) {
         const cached = localStorage.getItem(CACHE_KEY);
@@ -557,8 +915,9 @@
           populateMonthFilter();
           renderAll();
         }
-        els.syncStatus.textContent = "Mode Cache / Cek Koneksi";
-        if (showMsg) showToast("Gagal memuat dari server, menampilkan data lokal");
+        const detail = err && err.message ? err.message : "Gagal terhubung";
+        els.syncText.textContent = `Gagal: ${detail}`;
+        if (showMsg) showToast(`Gagal memuat data (${detail})`);
       }
     }
 
@@ -566,7 +925,7 @@
       if (isSubmitting) return;
       isSubmitting = true;
       els.btnSubmit.disabled = true;
-      els.syncStatus.textContent = "Menyimpan...";
+      els.syncText.textContent = "Menyimpan...";
 
       try {
         await fetch(APPS_SCRIPT_URL, {
@@ -576,15 +935,14 @@
           body: JSON.stringify({ action, transaction })
         });
 
-        // Perbarui state lokal segera lalu sinkronisasi ulang dari sheet
         const idx = transactions.findIndex((item) => String(item.id) === String(transaction.id));
         if (action === "delete") {
           if (idx > -1) transactions.splice(idx, 1);
-          showToast("Transaksi dihapus");
+          showToast("Transaksi berhasil dihapus");
         } else {
           if (idx > -1) transactions[idx] = transaction;
           else transactions.push(transaction);
-          showToast("Transaksi tersimpan");
+          showToast("Transaksi berhasil disimpan");
         }
 
         localStorage.setItem(CACHE_KEY, JSON.stringify(transactions));
@@ -594,8 +952,8 @@
 
         setTimeout(() => loadTransactions(false), 1200);
       } catch (err) {
-        els.syncStatus.textContent = "Gagal kirim";
-        showToast("Terjadi kesalahan saat mengirim data");
+        els.syncText.textContent = "Gagal kirim";
+        showToast("Gagal mengirim data ke Spreadsheet");
       } finally {
         isSubmitting = false;
         els.btnSubmit.disabled = false;
@@ -620,9 +978,9 @@
       els.totalPemasukan.textContent = formatRupiah(sumIn);
       els.totalPengeluaran.textContent = formatRupiah(sumOut);
       els.saldoBulan.textContent = formatRupiah(saldo);
-      els.saldoBulan.className = `stat-value ${saldo >= 0 ? "text-income" : "text-expense"}`;
+      els.saldoBulan.className = `kpi-value ${saldo >= 0 ? "text-in" : "text-out"}`;
 
-      els.rekapPerPoin.innerHTML = CATEGORIES.map((kat) => {
+      els.rekapPerPoin.innerHTML = CATEGORIES.map((kat, idx) => {
         const items = monthTx.filter((t) => t.kategori === kat);
         const masuk = items
           .filter((t) => t.jenis === "Pemasukan")
@@ -634,25 +992,30 @@
 
         return `
           <div class="point-card">
-            <div class="point-header">${kat}</div>
-            <div class="point-row">
-              <span>Pemasukan</span>
-              <span class="text-income"><strong>${formatRupiah(masuk)}</strong></span>
+            <div class="point-top">
+              <span class="point-name">${escapeHtml(kat)}</span>
+              <span class="point-tag">Poin ${idx + 1} · ${items.length} tx</span>
             </div>
-            <div class="point-row">
-              <span>Pengeluaran</span>
-              <span class="text-expense"><strong>${formatRupiah(keluar)}</strong></span>
-            </div>
-            <div class="point-saldo">
-              <span>Saldo Poin</span>
-              <span class="${bersih >= 0 ? "text-income" : "text-expense"}">${formatRupiah(bersih)}</span>
+            <div class="point-metrics">
+              <div class="metric-box">
+                <div class="metric-caption">Masuk</div>
+                <div class="metric-num text-in">${formatRupiah(masuk)}</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-caption">Keluar</div>
+                <div class="metric-num text-out">${formatRupiah(keluar)}</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-caption">Saldo</div>
+                <div class="metric-num ${bersih >= 0 ? "text-in" : "text-out"}">${formatRupiah(bersih)}</div>
+              </div>
             </div>
           </div>
         `;
       }).join("");
     }
 
-    function renderTable() {
+    function renderTransactions() {
       const bulan = els.filterBulan.value;
       const kat = els.filterKategori.value;
       const jenis = els.filterJenis.value;
@@ -677,10 +1040,15 @@
       if (filtered.length === 0) {
         els.txTableBody.innerHTML = `
           <tr>
-            <td colspan="7" style="text-align:center; color:var(--muted); padding:20px;">
-              Tidak ada transaksi pada filter ini.
+            <td colspan="7" style="text-align:center; color:var(--muted); padding:24px;">
+              Belum ada transaksi pada filter yang dipilih.
             </td>
           </tr>
+        `;
+        els.txMobileList.innerHTML = `
+          <div class="tx-mobile-card" style="text-align:center; color:var(--muted);">
+            Belum ada transaksi pada filter yang dipilih.
+          </div>
         `;
         return;
       }
@@ -688,19 +1056,46 @@
       els.txTableBody.innerHTML = filtered
         .map((t) => {
           const isIncome = t.jenis === "Pemasukan";
+          const safeId = escapeHtml(t.id);
           return `
             <tr>
-              <td>${t.tanggal}</td>
-              <td>${t.bulan}</td>
-              <td>${t.kategori}</td>
-              <td><span class="badge ${isIncome ? "badge-in" : "badge-out"}">${t.jenis}</span></td>
-              <td>${t.keterangan}</td>
-              <td class="num ${isIncome ? "text-income" : "text-expense"}"><strong>${formatRupiah(t.nominal)}</strong></td>
-              <td>
-                <button class="btn-edit btn-sm" type="button" onclick="startEdit('${t.id}')">Edit</button>
-                <button class="btn-delete btn-sm" type="button" onclick="confirmDelete('${t.id}')">Hapus</button>
+              <td>${escapeHtml(t.tanggal)}</td>
+              <td>${escapeHtml(t.bulan)}</td>
+              <td>${escapeHtml(t.kategori)}</td>
+              <td><span class="badge ${isIncome ? "badge-in" : "badge-out"}">${escapeHtml(t.jenis)}</span></td>
+              <td>${escapeHtml(t.keterangan)}</td>
+              <td class="right ${isIncome ? "text-in" : "text-out"}"><strong>${formatRupiah(t.nominal)}</strong></td>
+              <td class="right">
+                <div class="action-group">
+                  <button class="btn-edit btn-sm" type="button" onclick="startEdit('${safeId}')">Edit</button>
+                  <button class="btn-del btn-sm" type="button" onclick="confirmDelete('${safeId}')">Hapus</button>
+                </div>
               </td>
             </tr>
+          `;
+        })
+        .join("");
+
+      els.txMobileList.innerHTML = filtered
+        .map((t) => {
+          const isIncome = t.jenis === "Pemasukan";
+          const safeId = escapeHtml(t.id);
+          return `
+            <div class="tx-mobile-card">
+              <div class="tx-m-top">
+                <div class="tx-m-title">${escapeHtml(t.keterangan)}</div>
+                <div class="tx-m-nom ${isIncome ? "text-in" : "text-out"}">${formatRupiah(t.nominal)}</div>
+              </div>
+              <div class="tx-m-meta">
+                <span class="badge ${isIncome ? "badge-in" : "badge-out"}">${escapeHtml(t.jenis)}</span>
+                <span><strong>${escapeHtml(t.kategori)}</strong></span>
+                <span>· ${escapeHtml(t.tanggal)}</span>
+              </div>
+              <div class="tx-m-foot">
+                <button class="btn-edit btn-sm" type="button" onclick="startEdit('${safeId}')">Edit</button>
+                <button class="btn-del btn-sm" type="button" onclick="confirmDelete('${safeId}')">Hapus</button>
+              </div>
+            </div>
           `;
         })
         .join("");
@@ -708,7 +1103,7 @@
 
     function renderAll() {
       renderRekapBulanan();
-      renderTable();
+      renderTransactions();
     }
 
     function startEdit(id) {
@@ -725,8 +1120,8 @@
 
       els.formTitle.textContent = `Edit Transaksi (${item.id})`;
       els.btnSubmit.textContent = "Update Transaksi";
-      els.btnCancelEdit.style.display = "inline-block";
-      els.txForm.scrollIntoView({ behavior: "smooth" });
+      els.btnCancelEdit.style.display = "inline-flex";
+      document.getElementById("sec-form").scrollIntoView({ behavior: "smooth" });
     }
 
     function resetForm() {
@@ -771,9 +1166,9 @@
     els.btnCancelEdit.addEventListener("click", resetForm);
     els.btnRefresh.addEventListener("click", () => loadTransactions(true));
     els.filterBulan.addEventListener("change", renderAll);
-    els.filterKategori.addEventListener("change", renderTable);
-    els.filterJenis.addEventListener("change", renderTable);
-    els.searchKet.addEventListener("input", renderTable);
+    els.filterKategori.addEventListener("change", renderTransactions);
+    els.filterJenis.addEventListener("change", renderTransactions);
+    els.searchKet.addEventListener("input", renderTransactions);
 
     setDefaultDate();
     populateMonthFilter();
