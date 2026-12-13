@@ -6,8 +6,7 @@
   <title>Laporan Keuangan — CV. LANANG 2 BAHAGIA</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cinzel:wght@600;700;800&display=swap" rel="stylesheet" />
-  <!-- Pustaka html2pdf untuk ekspor PDF berkualitas -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <style>
     :root {
@@ -85,8 +84,9 @@
       height: 44px;
       border-radius: 8px;
       object-fit: contain;
-      background: #000;
-      padding: 2px;
+      background: #0b0f17;
+      padding: 3px;
+      border: 1px solid #d4af37;
     }
 
     .brand h1 {
@@ -377,7 +377,7 @@
       box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
     }
 
-    .btn-pdf:hover {
+    .btn-pdf:hover:not(:disabled) {
       background: #1e293b;
     }
 
@@ -569,188 +569,306 @@
       transform: translateY(0);
     }
 
-    /* STYLING PRINT / PDF TEMPLATE (HIDDEN ON SCREEN) */
+    /* STYLING PDF FORMAL & PROFESIONAL */
     #pdf-print-container {
       display: none;
+      width: 190mm;
+      margin: 0 auto;
+      background: #ffffff;
+      color: #0f172a;
     }
 
-    @media print {
-      body * {
-        visibility: hidden;
-      }
-      #pdf-print-container, #pdf-print-container * {
-        visibility: visible;
-      }
-      #pdf-print-container {
-        position: absolute;
-        left: 0;
-        top: 0;
-        width: 100%;
-        display: block !important;
-      }
-    }
-
-    /* Struktur KOP Surat PDF */
     .pdf-document {
-      background: #fff;
-      color: #000;
-      padding: 35px 40px;
+      background: #ffffff;
+      color: #0f172a;
+      padding: 6px 4px;
       font-family: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
-      font-size: 11pt;
-      line-height: 1.4;
+      font-size: 9.5pt;
+      line-height: 1.45;
     }
 
     .pdf-kop {
       display: flex;
       align-items: center;
-      gap: 18px;
-      border-bottom: 3px double #000;
-      padding-bottom: 12px;
-      margin-bottom: 20px;
+      gap: 16px;
+      padding: 12px 14px;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #ffffff;
+      border-radius: 8px 8px 0 0;
+      border-bottom: 3px solid #d4af37;
     }
 
-    .pdf-kop-logo {
-      width: 68px;
-      height: 68px;
-      object-fit: contain;
-      background: #000;
-      padding: 3px;
-      border-radius: 4px;
+    .pdf-kop-logo-wrap {
+      width: 72px;
+      height: 72px;
+      border-radius: 8px;
+      background: #090d16;
+      border: 1.5px solid #d4af37;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
       flex-shrink: 0;
     }
 
-    .pdf-kop-info {
-      flex-grow: 1;
-      text-align: center;
+    .pdf-kop-logo {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
     }
 
-    .pdf-kop-title {
-      font-size: 11pt;
+    .pdf-kop-info {
+      flex: 1;
+      text-align: left;
+    }
+
+    .pdf-kop-badge {
+      display: inline-block;
+      font-size: 7pt;
       font-weight: 700;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: #444;
-      margin-bottom: 2px;
+      color: #facc15;
+      background: rgba(250, 204, 21, 0.12);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 4px;
     }
 
     .pdf-kop-company {
-      font-family: "Plus Jakarta Sans", serif;
-      font-size: 15pt;
+      font-size: 14pt;
       font-weight: 800;
-      color: #111;
-      letter-spacing: 0.02em;
-      margin-bottom: 3px;
+      letter-spacing: 0.03em;
+      color: #ffffff;
+      line-height: 1.2;
+      margin-bottom: 4px;
     }
 
     .pdf-kop-address {
-      font-size: 7.5pt;
-      color: #555;
-      line-height: 1.3;
+      font-size: 8pt;
+      color: #cbd5e1;
+      line-height: 1.38;
     }
 
-    .pdf-doc-title {
-      text-align: center;
-      margin-bottom: 18px;
+    .pdf-kop-subline {
+      height: 3px;
+      background: #0f172a;
+      margin-bottom: 14px;
     }
 
-    .pdf-doc-title h2 {
-      font-size: 12pt;
+    .pdf-doc-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #0f172a;
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+    }
+
+    .pdf-doc-banner h2 {
+      font-size: 11pt;
       font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      margin-bottom: 3px;
+      letter-spacing: 0.03em;
+      color: #0f172a;
+      margin-bottom: 2px;
     }
 
-    .pdf-doc-title p {
-      font-size: 9.5pt;
-      color: #444;
+    .pdf-doc-banner p {
+      font-size: 8.5pt;
+      color: #475569;
       font-weight: 600;
     }
 
-    .pdf-section-title {
-      font-size: 9.5pt;
+    .pdf-doc-meta {
+      text-align: right;
+      font-size: 8pt;
+      color: #475569;
+    }
+
+    .pdf-doc-meta strong {
+      color: #0f172a;
+      display: block;
+      font-size: 8.5pt;
+    }
+
+    .pdf-summary-box {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pdf-box {
+      border: 1px solid #cbd5e1;
+      border-top: 3px solid #1e293b;
+      background: #ffffff;
+      padding: 8px 11px;
+      border-radius: 6px;
+    }
+
+    .pdf-box.box-in { border-top-color: #15803d; background: #f0fdf4; }
+    .pdf-box.box-out { border-top-color: #b91c1c; background: #fef2f2; }
+    .pdf-box.box-net { border-top-color: #1d4ed8; background: #eff6ff; }
+
+    .pdf-box-label {
+      font-size: 7pt;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.03em;
-      border-bottom: 1px solid #000;
-      padding-bottom: 4px;
-      margin: 14px 0 10px;
+      letter-spacing: 0.04em;
+      color: #475569;
+      margin-bottom: 3px;
+    }
+
+    .pdf-box-value {
+      font-size: 10.5pt;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .pdf-box-value.in { color: #15803d; }
+    .pdf-box-value.out { color: #b91c1c; }
+
+    .pdf-section-title {
+      font-size: 8.5pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #0f172a;
+      padding: 5px 0 4px;
+      border-bottom: 1.5px solid #0f172a;
+      margin: 12px 0 8px;
+      page-break-after: avoid;
     }
 
     .pdf-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 8.5pt;
-      margin-bottom: 14px;
+      font-size: 8.2pt;
+      margin-bottom: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pdf-table thead {
+      display: table-header-group;
+    }
+
+    .pdf-table tr {
+      page-break-inside: avoid;
+      break-inside: avoid;
     }
 
     .pdf-table th {
-      background: #f1f5f9;
-      color: #000;
-      border: 1px solid #000;
+      background: #0f172a;
+      color: #ffffff;
+      border: 1px solid #0f172a;
       padding: 6px 8px;
       font-weight: 700;
       text-align: left;
+      font-size: 7.6pt;
+      letter-spacing: 0.02em;
     }
 
     .pdf-table td {
-      border: 1px solid #000;
-      padding: 6px 8px;
+      border: 1px solid #cbd5e1;
+      padding: 5.5px 8px;
+      color: #1e293b;
+      vertical-align: middle;
+    }
+
+    .pdf-table tbody tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    .pdf-table tr.pdf-total-row td {
+      background: #eef2ff;
+      color: #0f172a;
+      font-weight: 800;
+      border-top: 1.5px solid #0f172a;
+      border-bottom: 1.5px solid #0f172a;
     }
 
     .pdf-table th.right, .pdf-table td.right {
       text-align: right;
     }
 
-    .pdf-summary-box {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-bottom: 16px;
+    .pdf-table th.center, .pdf-table td.center {
+      text-align: center;
     }
 
-    .pdf-box {
-      border: 1px solid #000;
-      background: #fafafa;
-      padding: 8px 10px;
-      border-radius: 4px;
+    .pdf-pill {
+      display: inline-block;
+      padding: 1.5px 7px;
+      border-radius: 999px;
+      font-size: 7pt;
+      font-weight: 700;
     }
 
-    .pdf-box-label {
-      font-size: 7.5pt;
-      font-weight: 600;
-      color: #444;
-      margin-bottom: 2px;
+    .pdf-pill-in {
+      background: #dcfce7;
+      color: #15803d;
+      border: 1px solid #86efac;
     }
 
-    .pdf-box-value {
-      font-size: 10.5pt;
-      font-weight: 800;
+    .pdf-pill-out {
+      background: #fee2e2;
+      color: #b91c1c;
+      border: 1px solid #fca5a5;
     }
-
-    .pdf-box-value.in { color: #15803d; }
-    .pdf-box-value.out { color: #b91c1c; }
 
     .pdf-footer-signs {
       display: flex;
       justify-content: space-between;
-      margin-top: 30px;
-      font-size: 9pt;
+      gap: 24px;
+      margin-top: 22px;
+      padding-top: 8px;
+      font-size: 8.5pt;
       page-break-inside: avoid;
+      break-inside: avoid;
     }
 
     .pdf-sign-col {
-      width: 200px;
+      flex: 1;
+      max-width: 240px;
       text-align: center;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 10px 12px;
+      background: #fcfcfd;
+    }
+
+    .pdf-sign-role {
+      font-weight: 700;
+      color: #0f172a;
+      margin-top: 2px;
     }
 
     .pdf-sign-space {
-      height: 60px;
+      height: 54px;
     }
 
     .pdf-sign-name {
-      font-weight: 700;
-      text-decoration: underline;
+      font-weight: 800;
+      color: #0f172a;
+      border-top: 1px solid #334155;
+      padding-top: 4px;
+      display: inline-block;
+      min-width: 150px;
+    }
+
+    .pdf-doc-footnote {
+      margin-top: 14px;
+      padding-top: 8px;
+      border-top: 1px dashed #cbd5e1;
+      display: flex;
+      justify-content: space-between;
+      font-size: 7pt;
+      color: #64748b;
+      page-break-inside: avoid;
     }
 
     @media (max-width: 960px) {
@@ -813,7 +931,7 @@
         <img class="brand-logo-img" src="https://i.ibb.co.com/PvH5K6jn/LOGO-POLOS-1.png" alt="Logo CV. LANANG 2 BAHAGIA" crossorigin="anonymous" />
         <div>
           <h1>CV. LANANG 2 BAHAGIA</h1>
-          <p>Jl. Raya Jagapura Lor Blok Nyibanda Desa Jagapura Lor Kec. Gegesik Kab. Cirebon</p>
+          <p>Warung &amp; PS · GAS 13kg · Perlengkapan mayit · Pertanian</p>
         </div>
       </div>
       <div class="header-controls">
@@ -836,7 +954,7 @@
         </div>
         <div>
           <button id="btnPrintPdf" class="btn-pdf btn-sm" type="button">
-            <svg style="width:16px; height:16px; fill:currentColor; margin-right:4px;" viewBox="0 0 24 24"><path d="M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-3 11H8v-5h8v5zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm-1-9H6v4h12V3z"/></svg>
+            <svg style="width:15px; height:15px; fill:currentColor;" viewBox="0 0 24 24"><path d="M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-3 11H8v-5h8v5zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm-1-9H6v4h12V3z"/></svg>
             Cetak Laporan PDF
           </button>
         </div>
@@ -981,43 +1099,52 @@
   <div id="pdf-print-container">
     <div class="pdf-document">
       <div class="pdf-kop">
-        <img class="pdf-kop-logo" src="https://i.ibb.co.com/PvH5K6jn/LOGO-POLOS-1.png" alt="Logo CV" crossorigin="anonymous" />
+        <div class="pdf-kop-logo-wrap">
+          <img id="pdfLogoImg" class="pdf-kop-logo" src="https://i.ibb.co.com/PvH5K6jn/LOGO-POLOS-1.png" alt="Logo CV. LANANG 2 BAHAGIA" crossorigin="anonymous" />
+        </div>
         <div class="pdf-kop-info">
-          <div class="pdf-kop-title">Laporan Keuangan</div>
+          <div class="pdf-kop-badge">Dokumen Keuangan Resmi</div>
           <div class="pdf-kop-company">CV. LANANG 2 BAHAGIA</div>
           <div class="pdf-kop-address">
-            Jl. Raya Jagapura Lor Blok Nyibanda Desa Jagapura Lor Kec. Gegesik<br>
+            Jl. Raya Jagapura Lor Blok Nyibanda Desa Jagapura Lor Kec. Gegesik<br />
             Kab. Cirebon - Jawa Barat 45164
           </div>
         </div>
       </div>
+      <div class="pdf-kop-subline"></div>
 
-      <div class="pdf-doc-title">
-        <h2>LAPORAN REKAPITULASI KEUANGAN</h2>
-        <p>Periode: <span id="pdfBulanPeriode">-</span></p>
+      <div class="pdf-doc-banner">
+        <div>
+          <h2>LAPORAN KEUANGAN &amp; REKAPITULASI BULANAN</h2>
+          <p>Periode Laporan: <span id="pdfBulanPeriode">-</span></p>
+        </div>
+        <div class="pdf-doc-meta">
+          <span>Tanggal Cetak</span>
+          <strong id="pdfPrintedAt">-</strong>
+        </div>
       </div>
 
-      <div class="pdf-section-title">I. REKAPITULASI PER POIN / KATEGORI</div>
       <div class="pdf-summary-box">
-        <div class="pdf-box">
-          <div class="pdf-box-label">TOTAL PEMASUKAN</div>
+        <div class="pdf-box box-in">
+          <div class="pdf-box-label">Total Pemasukan</div>
           <div id="pdfTotalMasuk" class="pdf-box-value in">Rp 0</div>
         </div>
-        <div class="pdf-box">
-          <div class="pdf-box-label">TOTAL PENGELUARAN</div>
+        <div class="pdf-box box-out">
+          <div class="pdf-box-label">Total Pengeluaran</div>
           <div id="pdfTotalKeluar" class="pdf-box-value out">Rp 0</div>
         </div>
-        <div class="pdf-box">
-          <div class="pdf-box-label">SALDO BERSIH (NET)</div>
+        <div class="pdf-box box-net">
+          <div class="pdf-box-label">Saldo Bersih</div>
           <div id="pdfTotalSaldo" class="pdf-box-value">Rp 0</div>
         </div>
       </div>
 
+      <div class="pdf-section-title">I. Rekapitulasi Per Poin Usaha &amp; Sosial</div>
       <table class="pdf-table">
         <thead>
           <tr>
-            <th style="width: 5%">No</th>
-            <th style="width: 35%">Poin / Kategori Usaha & Sosial</th>
+            <th class="center" style="width: 6%">No</th>
+            <th style="width: 34%">Poin / Kategori</th>
             <th class="right" style="width: 20%">Pemasukan</th>
             <th class="right" style="width: 20%">Pengeluaran</th>
             <th class="right" style="width: 20%">Saldo Poin</th>
@@ -1026,14 +1153,15 @@
         <tbody id="pdfPointTableBody"></tbody>
       </table>
 
-      <div class="pdf-section-title" style="margin-top:20px;">II. RINCIAN TRANSAKSI PERIODE BERJALAN</div>
+      <div class="pdf-section-title">II. Rincian Mutasi Transaksi Periode</div>
       <table class="pdf-table">
         <thead>
           <tr>
-            <th style="width: 12%">Tanggal</th>
-            <th style="width: 23%">Poin / Kategori</th>
-            <th style="width: 13%">Jenis</th>
-            <th style="width: 34%">Keterangan / Deskripsi</th>
+            <th class="center" style="width: 5%">No</th>
+            <th style="width: 14%">Tanggal</th>
+            <th style="width: 21%">Poin / Kategori</th>
+            <th class="center" style="width: 13%">Jenis</th>
+            <th style="width: 29%">Keterangan</th>
             <th class="right" style="width: 18%">Nominal</th>
           </tr>
         </thead>
@@ -1043,16 +1171,21 @@
       <div class="pdf-footer-signs">
         <div class="pdf-sign-col">
           <div>Mengetahui / Menyetujui,</div>
-          <div style="font-weight: 700;">Direktur / Pimpinan</div>
+          <div class="pdf-sign-role">Pimpinan CV. LANANG 2 BAHAGIA</div>
           <div class="pdf-sign-space"></div>
-          <div class="pdf-sign-name">CV. LANANG 2 BAHAGIA</div>
+          <div class="pdf-sign-name">Pimpinan</div>
         </div>
         <div class="pdf-sign-col">
-          <div>Cirebon, <span id="pdfSignDate">-</span></div>
-          <div style="font-weight: 700;">Bendahara / Admin Keuangan</div>
+          <div>Jagapura Lor, <span id="pdfSignDate">-</span></div>
+          <div class="pdf-sign-role">Bendahara / Admin Keuangan</div>
           <div class="pdf-sign-space"></div>
           <div class="pdf-sign-name">Admin Keuangan</div>
         </div>
+      </div>
+
+      <div class="pdf-doc-footnote">
+        <span>CV. LANANG 2 BAHAGIA — Jagapura Lor, Kec. Gegesik, Kab. Cirebon, Jawa Barat 45164</span>
+        <span>Dicetak otomatis dari Sistem Rekap Keuangan</span>
       </div>
     </div>
   </div>
@@ -1060,6 +1193,7 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script>
+    const LOGO_URL = "https://i.ibb.co.com/PvH5K6jn/LOGO-POLOS-1.png";
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxyMtc0_oAtuW2dUENeXoZo1AWl1QGELvsthnwEhFaPVGmQIWrnH4s5bU6Vf2OqpSEh/exec";
     const CACHE_KEY = "keuangan_poin_cache_v3";
     const CATEGORIES = [
@@ -1083,6 +1217,8 @@
 
     let transactions = [];
     let isSubmitting = false;
+    let isGeneratingPdf = false;
+    let cachedLogoDataUrl = null;
 
     const els = {
       syncText: document.getElementById("syncText"),
@@ -1111,7 +1247,8 @@
       txTableBody: document.getElementById("txTableBody"),
       txMobileList: document.getElementById("txMobileList"),
       toast: document.getElementById("toast"),
-      btnPrintPdf: document.getElementById("btnPrintPdf")
+      btnPrintPdf: document.getElementById("btnPrintPdf"),
+      pdfLogoImg: document.getElementById("pdfLogoImg")
     };
 
     function formatRupiah(num) {
@@ -1482,16 +1619,53 @@
       }
     }
 
-    // FUNGSI CETAK PDF FORMAL
-    function generatePDF() {
+    async function resolveLogoForPdf() {
+      if (cachedLogoDataUrl) return cachedLogoDataUrl;
+      try {
+        const resp = await fetch(LOGO_URL, { mode: "cors" });
+        if (!resp.ok) throw new Error("fetch logo failed");
+        const blob = await resp.blob();
+        const dataUrl = await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onloadend = () => resolve(reader.result);
+          reader.onerror = reject;
+          reader.readAsDataURL(blob);
+        });
+        cachedLogoDataUrl = dataUrl;
+        return dataUrl;
+      } catch (_) {
+        return LOGO_URL;
+      }
+    }
+
+    async function generatePDF() {
+      if (isGeneratingPdf) return;
+      isGeneratingPdf = true;
+      els.btnPrintPdf.disabled = true;
+      showToast("Menyiapkan dokumen PDF...");
+
       const bulan = els.filterBulan.value;
       const monthTx = transactions.filter((t) => t.bulan === bulan);
 
-      document.getElementById("pdfBulanPeriode").textContent = formatBulanTampil(bulan).toUpperCase();
+      const logoSrc = await resolveLogoForPdf();
+      if (els.pdfLogoImg.src !== logoSrc) {
+        await new Promise((resolve) => {
+          els.pdfLogoImg.onload = resolve;
+          els.pdfLogoImg.onerror = resolve;
+          els.pdfLogoImg.src = logoSrc;
+        });
+      }
+
+      const periodeLabel = formatBulanTampil(bulan).toUpperCase();
+      document.getElementById("pdfBulanPeriode").textContent = periodeLabel;
 
       const today = new Date();
-      const formatTglHariIni = `${today.getDate()} ${BULAN_NAMA[String(today.getMonth() + 1).padStart(2, "0")]} ${today.getFullYear()}`;
+      const dd = String(today.getDate()).padStart(2, "0");
+      const blnNama = BULAN_NAMA[String(today.getMonth() + 1).padStart(2, "0")];
+      const yyyy = today.getFullYear();
+      const formatTglHariIni = `${dd} ${blnNama} ${yyyy}`;
       document.getElementById("pdfSignDate").textContent = formatTglHariIni;
+      document.getElementById("pdfPrintedAt").textContent = formatTglHariIni;
 
       let sumIn = 0;
       let sumOut = 0;
@@ -1504,31 +1678,36 @@
 
       document.getElementById("pdfTotalMasuk").textContent = formatRupiah(sumIn);
       document.getElementById("pdfTotalKeluar").textContent = formatRupiah(sumOut);
-      document.getElementById("pdfTotalSaldo").textContent = formatRupiah(saldo);
-      document.getElementById("pdfTotalSaldo").className = `pdf-box-value ${saldo >= 0 ? "in" : "out"}`;
+      const pdfSaldoEl = document.getElementById("pdfTotalSaldo");
+      pdfSaldoEl.textContent = formatRupiah(saldo);
+      pdfSaldoEl.className = `pdf-box-value ${saldo >= 0 ? "in" : "out"}`;
 
       const pdfPointBody = document.getElementById("pdfPointTableBody");
       pdfPointBody.innerHTML = CATEGORIES.map((kat, idx) => {
         const items = monthTx.filter((t) => t.kategori === kat);
-        const masuk = items.filter((t) => t.jenis === "Pemasukan").reduce((acc, cur) => acc + (Number(cur.nominal) || 0), 0);
-        const keluar = items.filter((t) => t.jenis === "Pengeluaran").reduce((acc, cur) => acc + (Number(cur.nominal) || 0), 0);
+        const masuk = items
+          .filter((t) => t.jenis === "Pemasukan")
+          .reduce((acc, cur) => acc + (Number(cur.nominal) || 0), 0);
+        const keluar = items
+          .filter((t) => t.jenis === "Pengeluaran")
+          .reduce((acc, cur) => acc + (Number(cur.nominal) || 0), 0);
         const bersih = masuk - keluar;
 
         return `
           <tr>
-            <td style="text-align: center;">${idx + 1}</td>
-            <td><strong>${escapeHtml(kat)}</strong> (${items.length} tx)</td>
-            <td class="right">${formatRupiah(masuk)}</td>
-            <td class="right">${formatRupiah(keluar)}</td>
-            <td class="right" style="font-weight: 700; color: ${bersih >= 0 ? '#15803d' : '#b91c1c'}">${formatRupiah(bersih)}</td>
+            <td class="center">${idx + 1}</td>
+            <td><strong>${escapeHtml(kat)}</strong> <span style="color:#64748b; font-size:7.5pt;">(${items.length} transaksi)</span></td>
+            <td class="right" style="color:#15803d; font-weight:600;">${formatRupiah(masuk)}</td>
+            <td class="right" style="color:#b91c1c; font-weight:600;">${formatRupiah(keluar)}</td>
+            <td class="right" style="font-weight:800; color:${bersih >= 0 ? "#15803d" : "#b91c1c"}">${formatRupiah(bersih)}</td>
           </tr>
         `;
       }).join("") + `
-        <tr style="background: #f8fafc; font-weight: 800;">
-          <td colspan="2" style="text-align: right;">TOTAL KESELURUHAN:</td>
-          <td class="right" style="color: #15803d;">${formatRupiah(sumIn)}</td>
-          <td class="right" style="color: #b91c1c;">${formatRupiah(sumOut)}</td>
-          <td class="right" style="color: ${saldo >= 0 ? '#15803d' : '#b91c1c'};">${formatRupiah(saldo)}</td>
+        <tr class="pdf-total-row">
+          <td colspan="2" class="right">TOTAL KESELURUHAN</td>
+          <td class="right" style="color:#15803d;">${formatRupiah(sumIn)}</td>
+          <td class="right" style="color:#b91c1c;">${formatRupiah(sumOut)}</td>
+          <td class="right" style="color:${saldo >= 0 ? "#15803d" : "#b91c1c"};">${formatRupiah(saldo)}</td>
         </tr>
       `;
 
@@ -1536,19 +1715,26 @@
       const sortedTx = [...monthTx].sort((a, b) => String(a.tanggal).localeCompare(String(b.tanggal)));
 
       if (sortedTx.length === 0) {
-        pdfTxBody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:#555;">Tidak ada transaksi pada periode ini.</td></tr>`;
+        pdfTxBody.innerHTML = `<tr><td colspan="6" class="center" style="color:#64748b; padding:12px;">Tidak ada transaksi tercatat pada periode ${escapeHtml(formatBulanTampil(bulan))}.</td></tr>`;
       } else {
-        pdfTxBody.innerHTML = sortedTx.map((t) => {
+        pdfTxBody.innerHTML = sortedTx.map((t, i) => {
+          const isIn = t.jenis === "Pemasukan";
           return `
             <tr>
+              <td class="center">${i + 1}</td>
               <td>${escapeHtml(formatTanggalTampil(t.tanggal))}</td>
               <td>${escapeHtml(t.kategori)}</td>
-              <td><strong>${escapeHtml(t.jenis)}</strong></td>
+              <td class="center"><span class="pdf-pill ${isIn ? "pdf-pill-in" : "pdf-pill-out"}">${escapeHtml(t.jenis)}</span></td>
               <td>${escapeHtml(t.keterangan)}</td>
-              <td class="right">${formatRupiah(t.nominal)}</td>
+              <td class="right" style="font-weight:700; color:${isIn ? "#15803d" : "#b91c1c"};">${formatRupiah(t.nominal)}</td>
             </tr>
           `;
-        }).join("");
+        }).join("") + `
+          <tr class="pdf-total-row">
+            <td colspan="5" class="right">SALDO BERSIH PERIODE (${sortedTx.length} TRANSAKSI)</td>
+            <td class="right" style="color:${saldo >= 0 ? "#15803d" : "#b91c1c"};">${formatRupiah(saldo)}</td>
+          </tr>
+        `;
       }
 
       const element = document.getElementById("pdf-print-container");
@@ -1556,19 +1742,23 @@
 
       const opt = {
         margin: [10, 10, 10, 10],
-        filename: `Laporan_Keuangan_CV_Lanang_2_Bahagia_${bulan}.pdf`,
-        image: { type: 'jpeg', quality: 0.98 },
-        html2canvas: { scale: 2, useCORS: true, logging: false },
-        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+        filename: `Laporan_Keuangan_CV_Lanang_2_Bahagia_${bulan || "rekap"}.pdf`,
+        image: { type: "jpeg", quality: 0.98 },
+        html2canvas: { scale: 2, useCORS: true, allowTaint: true, logging: false },
+        jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
+        pagebreak: { mode: ["css", "legacy"] }
       };
 
-      html2pdf().set(opt).from(element).save().then(() => {
+      try {
+        await html2pdf().set(opt).from(element).save();
+        showToast("PDF berhasil diunduh!");
+      } catch (err) {
+        showToast("Gagal membuat PDF: " + (err && err.message ? err.message : err));
+      } finally {
         element.style.display = "none";
-        showToast("PDF berhasil dibuat!");
-      }).catch(err => {
-        element.style.display = "none";
-        showToast("Gagal membuat PDF: " + err);
-      });
+        isGeneratingPdf = false;
+        els.btnPrintPdf.disabled = false;
+      }
     }
 
     els.txTanggal.addEventListener("change", () => {
